@@ -7,7 +7,21 @@ export const perfil = {
   cargo: 'Desenvolvedor Front-End em formação',
   resumo:
     'Estudante de Análise e Desenvolvimento de Sistemas, apaixonado por criar interfaces web acessíveis, rápidas e fáceis de usar. Aqui você encontra meus projetos, vídeos e apresentações.',
-  habilidades: ['HTML', 'CSS', 'JavaScript', 'React', 'Git', 'Figma'],
+  formacao: 'Análise e Desenvolvimento de Sistemas',
+
+  // Indicador de disponibilidade na Home (mude para false para esconder)
+  disponivel: true,
+  textoDisponibilidade: 'Disponível para oportunidades',
+
+  // Habilidades por categoria. Liste só tecnologias que você usa de verdade.
+  // Categorias com a lista vazia não aparecem no site.
+  habilidades: [
+    { categoria: 'Front-end', itens: ['HTML', 'CSS', 'JavaScript', 'React'] },
+    { categoria: 'Back-end', itens: [] },
+    { categoria: 'Banco de dados', itens: [] },
+    { categoria: 'Ferramentas', itens: ['Git', 'Figma'] },
+    { categoria: 'Inteligência Artificial', itens: [] },
+  ],
 
   // Crachá da Home:
   // - foto: coloque sua foto em public/ (ex.: public/foto-daniel.jpg) e escreva 'foto-daniel.jpg'.

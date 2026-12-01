@@ -1,10 +1,21 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { perfil } from '../data/perfil.js'
 import { projetos } from '../data/projetos.js'
 import { videos } from '../data/videos.js'
 import { apresentacoes } from '../data/apresentacoes.js'
 import { useTitulo } from '../hooks/useTitulo.js'
+import { useScrollSpy } from '../hooks/useScrollSpy.js'
+import { usePrefereMenosMovimento } from '../hooks/usePrefereMenosMovimento.js'
+import { useSecaoAtiva } from '../contexts/SecaoAtivaContext.js'
 import HangingIDBadge from '../components/cracha/HangingIDBadge.jsx'
+import Hero from '../components/home/Hero.jsx'
+import SecaoSobre from '../components/home/SecaoSobre.jsx'
+import SecaoHabilidades from '../components/home/SecaoHabilidades.jsx'
+import SecaoContato from '../components/home/SecaoContato.jsx'
+import CabecalhoSecao from '../components/home/CabecalhoSecao.jsx'
+import Revelar from '../components/home/Revelar.jsx'
+import '../styles/home.css'
 
 const secoes = [
   {
@@ -30,46 +41,50 @@ const secoes = [
   },
 ]
 
+// Seções acompanhadas pelo menu (scroll-spy)
+const IDS_SECOES = ['inicio', 'sobre', 'habilidades', 'contato']
+
 export default function Inicio() {
   useTitulo('')
+  const { state, key } = useLocation()
+  const { setAtiva } = useSecaoAtiva()
+  const reduzir = usePrefereMenosMovimento()
+
+  useScrollSpy(IDS_SECOES, setAtiva)
+
+  // Links do menu ("Sobre mim", "Contato"...) chegam com state.secao: rola até ela
+  useEffect(() => {
+    const id = state?.secao
+    if (!id) return
+    const quadro = requestAnimationFrame(() => {
+      const comportamento = reduzir ? 'auto' : 'smooth'
+      if (id === 'inicio') {
+        window.scrollTo({ top: 0, behavior: comportamento })
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: comportamento, block: 'start' })
+      }
+    })
+    return () => cancelAnimationFrame(quadro)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
 
   return (
     <>
       <HangingIDBadge pessoa={perfil} />
 
-      <section className="hero hero--com-cracha" aria-labelledby="hero-titulo">
-        <p className="hero__saudacao">Olá, eu sou</p>
-        <h1 id="hero-titulo" className="hero__nome">
-          {perfil.nome} <span className="destaque">({perfil.apelido})</span>
-        </h1>
-        <p className="hero__cargo">{perfil.cargo}</p>
-        <p className="hero__resumo">{perfil.resumo}</p>
-        <div className="acoes">
-          <Link to="/projetos" className="botao botao--primario">
-            Ver projetos
-          </Link>
-          <Link to="/videos" className="botao">
-            Assistir vídeos
-          </Link>
-        </div>
-      </section>
+      <Hero perfil={perfil} />
 
-      <section aria-labelledby="habilidades-titulo" className="bloco">
-        <h2 id="habilidades-titulo">Habilidades</h2>
-        <ul className="etiquetas">
-          {perfil.habilidades.map((h) => (
-            <li key={h} className="etiqueta">
-              {h}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SecaoSobre perfil={perfil} />
 
-      <section aria-labelledby="secoes-titulo" className="bloco">
-        <h2 id="secoes-titulo">O que você encontra aqui</h2>
+      <SecaoHabilidades habilidades={perfil.habilidades} />
+
+      <section id="explorar" className="secao" aria-labelledby="secoes-titulo">
+        <Revelar>
+          <CabecalhoSecao id="secoes-titulo" rotulo="03 · Explorar" titulo="O que você encontra aqui" />
+        </Revelar>
         <ul className="grade grade--3">
-          {secoes.map((s) => (
-            <li key={s.para}>
+          {secoes.map((s, i) => (
+            <Revelar as="li" key={s.para} atraso={i * 90}>
               <Link to={s.para} className="card card--link">
                 <span className="card__icone" aria-hidden="true">
                   {s.icone}
@@ -80,10 +95,12 @@ export default function Inicio() {
                   {s.total} {s.total === 1 ? 'item' : 'itens'} <span aria-hidden="true">→</span>
                 </span>
               </Link>
-            </li>
+            </Revelar>
           ))}
         </ul>
       </section>
+
+      <SecaoContato contatos={perfil.contatos} />
     </>
   )
 }
