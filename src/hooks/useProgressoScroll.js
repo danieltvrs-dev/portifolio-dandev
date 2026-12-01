@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 
-const ALTURA_CABECALHO = 64
-
 /**
- * Progresso (0 a 1) da rolagem dentro de um contêiner alto com um "palco" sticky.
- * 0 = o contêiner acabou de encostar no cabeçalho; 1 = o palco está prestes a soltar.
+ * Progresso (0 a 1) da rolagem por um contêiner alto que tem um "palco" sticky.
+ * 0 = o topo do contêiner acabou de aparecer na parte de baixo da tela
+ *     (a animação já começa enquanto a seção sobe);
+ * 1 = o fim do contêiner chegou à parte de baixo da tela (o palco vai soltar).
  * Chama aoMudar(p) no máximo uma vez por quadro.
  */
 export function useProgressoScroll(contenedorRef, aoMudar, ativo = true) {
@@ -17,9 +17,7 @@ export function useProgressoScroll(contenedorRef, aoMudar, ativo = true) {
       const el = contenedorRef.current
       if (!el) return
       const r = el.getBoundingClientRect()
-      const palco = window.innerHeight - ALTURA_CABECALHO
-      const percurso = r.height - palco
-      const p = percurso > 0 ? (ALTURA_CABECALHO - r.top) / percurso : 0
+      const p = r.height > 0 ? (window.innerHeight - r.top) / r.height : 0
       aoMudar(Math.min(1, Math.max(0, p)))
     }
 
