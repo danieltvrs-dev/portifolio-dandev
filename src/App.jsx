@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Intro from './components/intro/Intro.jsx'
+import { IntroContext } from './contexts/IntroContext.js'
 import Inicio from './pages/Inicio.jsx'
 import Projetos from './pages/Projetos.jsx'
 import Videos from './pages/Videos.jsx'
@@ -37,6 +38,7 @@ export default function App() {
       {intro !== 'concluida' && <Intro onRevelar={revelar} onConcluir={concluir} />}
 
       <div ref={appRef} className={classeApp}>
+        <IntroContext.Provider value={intro}>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Inicio />} />
@@ -46,6 +48,7 @@ export default function App() {
             <Route path="*" element={<NaoEncontrada />} />
           </Route>
         </Routes>
+        </IntroContext.Provider>
       </div>
     </>
   )

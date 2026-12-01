@@ -4,6 +4,7 @@ import { projetos } from '../data/projetos.js'
 import { videos } from '../data/videos.js'
 import { apresentacoes } from '../data/apresentacoes.js'
 import { useTitulo } from '../hooks/useTitulo.js'
+import HangingIDBadge from '../components/cracha/HangingIDBadge.jsx'
 
 const secoes = [
   {
@@ -34,7 +35,9 @@ export default function Inicio() {
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-titulo">
+      <HangingIDBadge pessoa={perfil} />
+
+      <section className="hero hero--com-cracha" aria-labelledby="hero-titulo">
         <p className="hero__saudacao">Olá, eu sou</p>
         <h1 id="hero-titulo" className="hero__nome">
           {perfil.nome} <span className="destaque">({perfil.apelido})</span>

@@ -31,6 +31,16 @@ Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
 | `videos.js` | vídeos (use o código depois de `watch?v=` no link do YouTube) |
 | `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
 
+## Crachá da Home
+
+Na página Início há um crachá pendurado (`src/components/cracha/HangingIDBadge.jsx`). Ele balança com uma física de pêndulo (`src/hooks/usePenduloFisico.js`), inclina seguindo o cursor (`src/hooks/useInclinacao3D.js`) e, ao ser clicado, abre uma apresentação com links.
+
+Para personalizar, edite `src/data/perfil.js`:
+
+- **Foto**: coloque a imagem em `public/` (ex.: `public/foto-daniel.jpg`) e preencha `foto: 'foto-daniel.jpg'`. Enquanto estiver vazio, aparece o monograma DT.
+- **Currículo**: coloque o PDF em `public/` e preencha `curriculo: 'curriculo.pdf'`.
+- **GitHub / LinkedIn**: campos `github` e `linkedin`.
+
 ## Conceitos de IHC aplicados
 
 - **Visibilidade do estado do sistema**: o item do menu da página atual fica destacado, o título da aba muda conforme a página e o filtro informa quantos projetos foram encontrados.
