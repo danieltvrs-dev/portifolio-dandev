@@ -33,7 +33,7 @@ export function quadroDaCena(p, { W, H, D, vw, vh }) {
   const z = suave(trecho(p, MARCOS.zoom))
 
   // Escala em que a tela ocupa quase todo o palco
-  const escalaFinal = Math.min((vw * 0.9) / W, (vh * 0.8) / H)
+  const escalaFinal = Math.min((vw * 0.96) / W, (vh * 0.88) / H)
 
   // Câmera: de cima e de lado, longe -> de frente, perto
   let rx = mix(58, 14, e)
