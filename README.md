@@ -2,6 +2,8 @@
 
 Site de portfólio feito em **React** para a PAS da disciplina **Programação WEB Front-End** (ADS – 2º período).
 
+Ao abrir o site, aparece uma **tela de entrada com uma pasta 3D** (`src/components/intro/`). Clicar nela, tocar ou pressionar Enter abre a pasta e leva ao portfólio; Esc ou "Pular introdução" vão direto. Quem ativou "reduzir movimento" no sistema vê só uma transição suave.
+
 O site tem quatro páginas:
 
 - **Início**: apresentação, habilidades e atalhos para as seções
