@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import FotoPerfil from './FotoPerfil.jsx'
 import BadgeModal from './BadgeModal.jsx'
+import { Cordao, Presilha } from './Suspensao.jsx'
 import { usePenduloFisico } from '../../hooks/usePenduloFisico.js'
 import { useInclinacao3D } from '../../hooks/useInclinacao3D.js'
 import { usePrefereMenosMovimento } from '../../hooks/usePrefereMenosMovimento.js'
@@ -54,17 +55,11 @@ export default function HangingIDBadge({ pessoa }) {
     <>
       <div className={`cracha-suporte${ativo ? ' cracha-suporte--ativo' : ''}`}>
         <div ref={penduloRef} className={`cracha${origem ? ' cracha--aberto' : ''}`}>
-          {/* Cordão em V, argola e presilha metálica */}
-          <div className="cracha__cordao" aria-hidden="true">
-            <span className="cracha__fita cracha__fita--esq" />
-            <span className="cracha__fita cracha__fita--dir" />
-          </div>
-          <span className="cracha__argola" aria-hidden="true" />
+          <Cordao />
 
+          {/* Articulação na argola: presilha + crachá */}
           <div className="cracha__dobradica">
-            <span className="cracha__presilha" aria-hidden="true">
-              <span className="cracha__rebite" />
-            </span>
+            <Presilha />
 
             <button
               ref={botaoRef}

@@ -41,102 +41,216 @@
   will-change: transform;
 }
 
-/* ---------- Cordão em V ---------- */
+/* =========================================================
+   Suspensão — tudo se articula em pontos coincidentes:
+   - .cracha gira (--angulo) no topo da tela: cordão, ponteira e argola vão juntos
+   - .cracha__dobradica começa exatamente no centro da argola (y = --cordao)
+     e gira ali (--flexao): o olhal da presilha fica sempre dentro da argola
+   - .cracha__porta inclina/cresce a partir do topo, sem se soltar da alça
+   ========================================================= */
+
 .cracha__cordao {
   position: absolute;
   top: 0;
   left: 50%;
+  z-index: 4; /* argola e ponteira na frente do olhal da presilha */
+  width: 0;
   height: var(--cordao);
 }
 
+/* Fitas do cordão (tecido com trama, costura e filete de destaque) */
 .cracha__fita {
   position: absolute;
-  bottom: 0;
-  width: 0.62em;
-  height: calc(var(--cordao) + 40px);
-  border-radius: 0.15em;
+  bottom: 0.9em;
+  left: -0.475em;
+  width: 0.95em;
+  height: calc(var(--cordao) + 60px);
+  border-radius: 0.12em;
   transform-origin: 50% 100%;
   background:
-    linear-gradient(90deg, transparent 44%, rgb(var(--cracha-acento) / 0.55) 44% 56%, transparent 56%),
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #060607, #1b1c20 30%, #24262b 50%, #1b1c20 70%, #060607);
-  box-shadow: 0.15em 0.2em 0.4em rgb(0 0 0 / 0.35);
+    linear-gradient(90deg, transparent 43%, rgb(var(--cracha-acento) / 0.6) 43% 57%, transparent 57%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 2px),
+    linear-gradient(90deg, #050506 0%, #18191d 14%, #282a2f 50%, #18191d 86%, #050506 100%);
+  box-shadow: 0 0.2em 0.5em rgb(0 0 0 / 0.35);
 }
 
-.cracha__fita--esq {
-  left: -0.58em;
-  transform: rotate(-5deg);
+/* Costura nas bordas */
+.cracha__fita::before {
+  content: '';
+  position: absolute;
+  inset: 0 0.13em;
+  border-left: 1px dashed rgb(255 255 255 / 0.16);
+  border-right: 1px dashed rgb(255 255 255 / 0.16);
 }
 
-.cracha__fita--dir {
-  left: -0.04em;
-  transform: rotate(5deg);
+.cracha__fita--frente {
+  transform: rotate(-4.5deg);
 }
 
-/* ---------- Argola metálica ---------- */
+.cracha__fita--tras {
+  transform: rotate(4.5deg);
+  filter: brightness(0.7);
+}
+
+/* Ponteira metálica onde as duas fitas se juntam */
+.cracha__ponteira {
+  position: absolute;
+  top: calc(var(--cordao) - 1.85em);
+  left: -0.62em;
+  width: 1.24em;
+  height: 1.45em;
+  border-radius: 0.3em 0.3em 0.5em 0.5em;
+  background: linear-gradient(90deg, #6f747c, #e9ecef 30%, #b8bcc3 56%, #6a6f77);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -0.12em 0.2em rgb(0 0 0 / 0.3),
+    0 0.15em 0.35em rgb(0 0 0 / 0.5);
+}
+
+/* Ranhuras da ponteira */
+.cracha__ponteira::before {
+  content: '';
+  position: absolute;
+  top: 0.22em;
+  left: 0.12em;
+  right: 0.12em;
+  height: 0.5em;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.3) 0 1px, transparent 1px 0.16em);
+}
+
+/* Lingueta onde a argola passa */
+.cracha__ponteira::after {
+  content: '';
+  position: absolute;
+  bottom: -0.45em;
+  left: 50%;
+  width: 0.55em;
+  height: 0.6em;
+  margin-left: -0.275em;
+  border-radius: 0 0 0.3em 0.3em;
+  background: linear-gradient(90deg, #7a7f87, #dfe2e6 40%, #8b9098);
+}
+
+/* Argola: o ponto de articulação (centro em y = --cordao) */
 .cracha__argola {
   position: absolute;
-  top: calc(var(--cordao) - 0.5em);
-  left: 50%;
-  width: 1.1em;
-  height: 1.1em;
-  margin-left: -0.55em;
+  top: calc(var(--cordao) - 0.64em);
+  left: -0.64em;
+  width: 1.28em;
+  height: 1.28em;
   border-radius: 50%;
-  border: 0.2em solid;
-  border-color: #e1e4e8 #9aa0a8 #6d727a #c5c9cf;
+  border: 0.22em solid;
+  border-color: #eef0f2 #9aa0a8 #666b73 #c9cdd2;
   box-shadow:
-    0 0.1em 0.25em rgb(0 0 0 / 0.5),
-    inset 0 0 0.1em rgb(0 0 0 / 0.4);
-  z-index: 2;
+    0 0.12em 0.25em rgb(0 0 0 / 0.5),
+    inset 0 0 0.08em rgb(0 0 0 / 0.5);
 }
 
-/* Dobra entre presilha e cordão: atrasa um pouco (sensação de tensão) */
+/* Articulação: começa no centro da argola e gira ali */
 .cracha__dobradica {
   position: relative;
-  margin-top: 0.35em;
   transform-origin: 50% 0;
   transform: rotate(var(--flexao, 0deg));
 }
 
+/* ---------- Presilha giratória ---------- */
 .cracha__presilha {
   position: relative;
-  z-index: 3;
-  display: block;
-  width: 1.75em;
-  height: 2em;
-  margin: 0 auto -0.75em;
-  border-radius: 0.35em 0.35em 0.25em 0.25em;
-  background: linear-gradient(90deg, #7f848c, #e6e9ec 32%, #bfc3c9 58%, #737880);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.75),
-    inset 0 -0.15em 0.2em rgb(0 0 0 / 0.25),
-    0 0.15em 0.35em rgb(0 0 0 / 0.5);
+  z-index: 2; /* na frente do porta-crachá: a alça entra na fenda */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: -0.3em auto -0.85em;
 }
 
-/* Furo da argola na presilha */
-.cracha__presilha::before {
+/* Girador com olhal (o furo fica no centro da argola) */
+.cracha__girador {
+  position: relative;
+  width: 0.5em;
+  height: 1.05em;
+  border-radius: 0.25em;
+  background: linear-gradient(90deg, #6f747c, #eceef1 40%, #9a9fa7);
+  box-shadow: 0 0.1em 0.2em rgb(0 0 0 / 0.45);
+}
+
+.cracha__girador::before {
   content: '';
   position: absolute;
-  top: 0.25em;
+  top: 0.17em;
   left: 50%;
-  width: 0.7em;
-  height: 0.3em;
-  margin-left: -0.35em;
+  width: 0.25em;
+  height: 0.25em;
+  margin-left: -0.125em;
+  border-radius: 50%;
+  background: #1c1d21;
+  box-shadow: inset 0 0.04em 0.06em rgb(0 0 0 / 0.9);
+}
+
+/* Anel do giro */
+.cracha__girador::after {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: -0.07em;
+  right: -0.07em;
+  height: 0.17em;
+  border-radius: 0.08em;
+  background: linear-gradient(90deg, #5d6269, #c9cdd2 45%, #6b7078);
+}
+
+/* Garra (placa metálica escovada) */
+.cracha__garra {
+  position: relative;
+  z-index: 2;
+  width: 1.75em;
+  height: 1.5em;
+  margin-top: -0.15em;
+  border-radius: 0.3em 0.3em 0.4em 0.4em;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 2px),
+    linear-gradient(90deg, #7b8088, #e4e7ea 30%, #bcc0c6 60%, #6f747c);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 -0.12em 0.2em rgb(0 0 0 / 0.28),
+    0 0.15em 0.4em rgb(0 0 0 / 0.5);
+}
+
+/* Mandíbula da garra */
+.cracha__garra::before {
+  content: '';
+  position: absolute;
+  bottom: 0.32em;
+  left: 0.2em;
+  right: 0.2em;
+  height: 0.1em;
   border-radius: 999px;
-  background: #2a2c30;
-  box-shadow: inset 0 0.08em 0.1em rgb(0 0 0 / 0.8);
+  background: rgb(0 0 0 / 0.35);
 }
 
 .cracha__rebite {
   position: absolute;
-  bottom: 0.4em;
+  top: 0.32em;
   left: 50%;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: -0.25em;
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: -0.225em;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f4f5f7, #8d929a 70%);
+  background: radial-gradient(circle at 35% 35%, #f6f7f8, #8a8f97 70%);
   box-shadow: 0 0.05em 0.1em rgb(0 0 0 / 0.5);
+}
+
+/* Alça transparente que entra na fenda */
+.cracha__alca {
+  position: relative;
+  z-index: 1;
+  width: 1.05em;
+  height: 1.5em;
+  margin-top: -0.55em;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.2em 0.2em 0.25em 0.25em;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.3) 45%, rgb(255 255 255 / 0.1));
+  box-shadow: inset 0 0 0.2em rgb(255 255 255 / 0.15);
 }
 
 /* ---------- Botão (área clicável) ---------- */
@@ -190,6 +304,7 @@
     inset 0 -1px 0 rgb(0 0 0 / 0.5),
     0 0.3em 0.7em rgb(0 0 0 / 0.28),
     0 1.4em 2.6em -1em rgb(0 0 0 / 0.55);
+  transform-origin: 50% 0; /* inclina e cresce a partir do topo: segue preso à alça */
   transform: rotateX(var(--incl-x, 0deg)) rotateY(var(--incl-y, 0deg)) scale(var(--zoom, 1));
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -488,7 +603,7 @@
 @media (max-width: 720px) {
   .cracha-suporte {
     --cw: 112px;
-    --cordao: 60px;
+    --cordao: 84px;
     --cracha-direita: 1rem;
   }
 }
