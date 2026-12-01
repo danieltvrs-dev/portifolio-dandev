@@ -2,20 +2,21 @@
 // em transformações do notebook e na visibilidade de cada etapa.
 // Lógica pura (sem React), fácil de ajustar: mude os trechos em MARCOS.
 
+// A digitação tem o trecho mais longo: cada linha pede um bom tanto de rolagem.
 export const MARCOS = {
-  entrada: [0, 0.26], // notebook vem de longe girando
-  abertura: [0.22, 0.44], // tampa abre
-  luz: [0.34, 0.48], // tela acende
-  zoom: [0.44, 0.6], // câmera se aproxima da tela
-  telaCheia: [0.56, 0.62], // passa para a tela nítida em 2D
-  digitacao: [0.61, 0.74], // código digitado conforme a rolagem
-  terminal: [0.75, 0.78], // saída "Hello, World!"
-  sobre: [0.82, 0.9], // a tela abre a página "Sobre mim"
+  entrada: [0, 0.2], // notebook vem de longe girando
+  abertura: [0.17, 0.34], // tampa abre
+  luz: [0.26, 0.37], // tela acende
+  zoom: [0.34, 0.46], // câmera se aproxima da tela
+  telaCheia: [0.43, 0.48], // passa para a tela nítida em 2D
+  digitacao: [0.48, 0.8], // código digitado conforme a rolagem
+  terminal: [0.81, 0.84], // saída "Hello, World!"
+  sobre: [0.87, 0.93], // a tela abre a página "Sobre mim"
 }
 
 // Ponto da rolagem em que a página "Sobre mim" já está aberta e parada
 // (o link "Sobre mim" do menu leva para cá)
-export const PONTO_SOBRE = 0.95
+export const PONTO_SOBRE = 0.96
 
 const limitar = (v) => Math.min(1, Math.max(0, v))
 const trecho = (p, [a, b]) => limitar((p - a) / (b - a))
