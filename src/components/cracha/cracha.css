@@ -14,9 +14,12 @@
 }
 
 .cracha-suporte {
-  --cw: 188px; /* largura do crachá */
-  --cordao: 120px; /* comprimento do cordão até a argola */
-  --cracha-direita: max(1.25rem, calc((100vw - 1100px) / 2 + 2rem));
+  --cw: clamp(188px, 13vw, 250px); /* largura do crachá: cresce em telas grandes */
+  /* Cordão calculado para o centro do cartão ficar na altura do centro do texto da Hero:
+     topo do conteúdo (104px) + metade da Hero − (meio cartão + presilha ≈ 1,025 × largura) */
+  --cordao: max(110px, calc(88px + var(--hero-altura, 640px) / 2 - var(--cw) * 1.025));
+  /* Centralizado na coluna livre à direita do texto (300px no desktop) */
+  --cracha-direita: max(1.25rem, calc((100vw - 1100px) / 2 + 1.25rem + (300px - var(--cw)) / 2));
 
   position: absolute;
   top: 0;
@@ -595,8 +598,7 @@
 /* ---------- Tamanhos por tela ---------- */
 @media (max-width: 1024px) {
   .cracha-suporte {
-    --cw: 160px;
-    --cordao: 104px;
+    --cw: 168px;
   }
 }
 
