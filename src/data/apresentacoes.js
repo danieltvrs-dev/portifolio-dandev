@@ -16,7 +16,7 @@ export const apresentacoes = [
     titulo: 'Princípios de IHC aplicados ao portfólio',
     descricao: 'Heurísticas de Nielsen e como foram usadas no layout deste site.',
     data: '2026-11',
-    arquivo: '' // adicione o arquivo quando tiver,
+    arquivo: '', // adicione o arquivo quando tiver
     visualizar: '',
   },
 ]
