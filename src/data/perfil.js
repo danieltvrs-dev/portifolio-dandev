@@ -1,7 +1,8 @@
 // Edite este arquivo com as suas informações pessoais.
 export const perfil = {
-  nome: 'Daniel',
+  nome: 'Daniel Tavares',
   apelido: 'dandev',
+  profissao: 'Desenvolvedor de Software',
   cargo: 'Desenvolvedor Front-End em formação',
   resumo:
     'Estudante de Análise e Desenvolvimento de Sistemas, apaixonado por criar interfaces web acessíveis, rápidas e fáceis de usar. Aqui você encontra meus projetos, vídeos e apresentações.',

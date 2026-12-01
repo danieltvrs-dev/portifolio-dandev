@@ -19,6 +19,7 @@ export default function Pasta3D({ titulo, rotulos, assinatura, ano }) {
       {/* Capa da frente (abre em 3D) */}
       <div className="pasta__frente">
         <span className="pasta__brilho" />
+        <span className="pasta__reflexo" />
         <span className="pasta__canto">↘</span>
         <p className="pasta__rotulos">{rotulos.join('  |  ')}</p>
         <p className="pasta__titulo">{titulo}</p>

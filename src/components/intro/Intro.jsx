@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Pasta3D from './Pasta3D.jsx'
+import Particulas from './Particulas.jsx'
 import { usePrefereMenosMovimento } from '../../hooks/usePrefereMenosMovimento.js'
 import { perfil } from '../../data/perfil.js'
 import './intro.css'
@@ -11,6 +12,8 @@ const TEMPOS = {
   rapido: { revelar: 0, concluir: 450 },
 }
 
+const ANO = new Date().getFullYear()
+
 /**
  * Tela de entrada com a pasta 3D.
  * - onRevelar: o portfólio (já montado por baixo) começa a aparecer
@@ -21,8 +24,8 @@ export default function Intro({ onRevelar, onConcluir }) {
   const [fase, setFase] = useState('fechada')
   const menosMovimento = usePrefereMenosMovimento()
   const inclinacaoRef = useRef(null)
-  const botaoRef = useRef(null)
   const timers = useRef([])
+  const quadro = useRef(0)
   const toque = useMemo(() => window.matchMedia('(hover: none)').matches, [])
 
   // Trava a rolagem enquanto a intro está na tela
@@ -33,6 +36,7 @@ export default function Intro({ onRevelar, onConcluir }) {
     return () => {
       document.body.style.overflow = overflowAnterior
       lista.forEach(clearTimeout)
+      cancelAnimationFrame(quadro.current)
     }
   }, [])
 
@@ -62,19 +66,28 @@ export default function Intro({ onRevelar, onConcluir }) {
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [iniciar])
 
-  // Inclinação suave da pasta acompanhando o mouse (só desktop, sem redução de movimento).
-  // Atualiza variáveis CSS direto no elemento, sem re-renderizar o React.
+  // A pasta inclina e o reflexo da capa acompanha o cursor (só mouse, sem redução de movimento).
+  // Atualiza variáveis CSS direto no elemento, no máximo uma vez por quadro, sem re-renderizar.
   function aoMoverPonteiro(e) {
     if (menosMovimento || fase !== 'fechada' || e.pointerType !== 'mouse') return
-    const x = e.clientX / window.innerWidth - 0.5
-    const y = e.clientY / window.innerHeight - 0.5
-    inclinacaoRef.current?.style.setProperty('--ry', `${(x * 18).toFixed(2)}deg`)
-    inclinacaoRef.current?.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`)
+    const { clientX, clientY } = e
+    cancelAnimationFrame(quadro.current)
+    quadro.current = requestAnimationFrame(() => {
+      const el = inclinacaoRef.current
+      if (!el) return
+      const x = clientX / window.innerWidth - 0.5
+      const y = clientY / window.innerHeight - 0.5
+      el.style.setProperty('--ry', `${(x * 18).toFixed(2)}deg`)
+      el.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`)
+      el.style.setProperty('--mx', `${(50 + x * 90).toFixed(1)}%`)
+      el.style.setProperty('--my', `${(40 + y * 90).toFixed(1)}%`)
+    })
   }
 
   function aoSairPonteiro() {
-    inclinacaoRef.current?.style.setProperty('--ry', '0deg')
-    inclinacaoRef.current?.style.setProperty('--rx', '0deg')
+    const el = inclinacaoRef.current
+    if (!el) return
+    ;['--ry', '--rx', '--mx', '--my'].forEach((v) => el.style.removeProperty(v))
   }
 
   return (
@@ -87,17 +100,34 @@ export default function Intro({ onRevelar, onConcluir }) {
       onPointerMove={aoMoverPonteiro}
       onPointerLeave={aoSairPonteiro}
     >
-      <div className="intro__grade" aria-hidden="true" />
-      <div className="intro__luz" aria-hidden="true" />
+      {/* Camadas de fundo */}
+      <div className="intro__fundo" aria-hidden="true">
+        <div className="intro__grade" />
+        <Particulas />
+        <div className="intro__luz" />
+      </div>
 
-      <button type="button" className="intro__pular" onClick={() => iniciar('pular')}>
-        Pular introdução
-      </button>
+      {/* Topo: identidade + pular */}
+      <header className="intro__topo">
+        <div className="intro__identidade">
+          <span className="intro__marca" aria-hidden="true">&lt;/&gt;</span>
+          <div>
+            <p className="intro__nome">{perfil.nome}</p>
+            <p className="intro__profissao">{perfil.profissao}</p>
+          </div>
+        </div>
 
+        <button type="button" className="intro__pular" onClick={() => iniciar('pular')}>
+          <span>Pular introdução</span>
+          <kbd className="intro__pular-tecla" aria-hidden="true">Esc</kbd>
+          <span className="intro__pular-seta" aria-hidden="true">→</span>
+        </button>
+      </header>
+
+      {/* Centro: pasta + instrução */}
       <div className="intro__cena">
         <div className="intro__inclinacao" ref={inclinacaoRef}>
           <button
-            ref={botaoRef}
             type="button"
             className="intro__pasta-botao"
             onClick={() => iniciar('abrir')}
@@ -107,7 +137,7 @@ export default function Intro({ onRevelar, onConcluir }) {
               titulo="Portfólio"
               rotulos={['Front-End', 'React', 'UI Design']}
               assinatura={`</> ${perfil.apelido}`}
-              ano={new Date().getFullYear()}
+              ano={ANO}
             />
             <span className="intro__sombra" aria-hidden="true" />
           </button>
@@ -116,7 +146,8 @@ export default function Intro({ onRevelar, onConcluir }) {
         <div className="intro__texto">
           <p className="intro__titulo">Meu Portfólio</p>
           <p className="intro__dica">
-            {toque ? 'Toque' : 'Clique'} para explorar
+            <span className="intro__indicador" aria-hidden="true" />
+            {toque ? 'Toque' : 'Clique'} na pasta para explorar
             {!toque && (
               <span className="intro__tecla" aria-hidden="true">
                 ou <kbd>Enter</kbd>
@@ -125,6 +156,12 @@ export default function Intro({ onRevelar, onConcluir }) {
           </p>
         </div>
       </div>
+
+      {/* Rodapé minimalista */}
+      <footer className="intro__rodape" aria-hidden="true">
+        <span>© {ANO} {perfil.nome}</span>
+        <span>Portfólio · Front-End</span>
+      </footer>
     </div>
   )
 }
