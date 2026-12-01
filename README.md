@@ -41,6 +41,17 @@ Para personalizar, edite `src/data/perfil.js`:
 - **Currículo**: coloque o PDF em `public/` e preencha `curriculo: 'curriculo.pdf'`.
 - **GitHub / LinkedIn**: campos `github` e `linkedin`.
 
+## Habilidades (painel de tecnologias)
+
+As tecnologias ficam em `habilidades` no `src/data/perfil.js`, agrupadas por stack. O logo de cada uma vem de `src/components/home/habilidades/marcas.js`, pelo nome (tecnologia sem logo cadastrado aparece só com o nome).
+
+Créditos dos logos (versões oficiais monocromáticas):
+
+- [Simple Icons](https://simpleicons.org) — licença CC0 (pacote `simple-icons`).
+- VS Code e CSS3: [Devicon](https://devicon.dev) — licença MIT, Copyright (c) 2015 konpa.
+
+Os logos são marcas de seus respectivos donos e aparecem apenas para indicar as tecnologias usadas.
+
 ## Conceitos de IHC aplicados
 
 - **Visibilidade do estado do sistema**: o item do menu da página atual fica destacado, o título da aba muda conforme a página e o filtro informa quantos projetos foram encontrados.

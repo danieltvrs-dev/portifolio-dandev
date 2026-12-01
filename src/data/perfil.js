@@ -13,13 +13,14 @@ export const perfil = {
   disponivel: true,
   textoDisponibilidade: 'Disponível para oportunidades',
 
-  // Habilidades por categoria. Liste só tecnologias que você usa de verdade.
-  // Categorias com a lista vazia não aparecem no site.
+  // Habilidades por stack (painel de "patrocinadores" da Home).
+  // Liste só tecnologias que você usa de verdade; o logo vem de
+  // components/home/habilidades/marcas.js pelo nome. Stack vazia não aparece.
   habilidades: [
-    { categoria: 'Front-end', itens: ['HTML', 'CSS', 'JavaScript', 'React'] },
-    { categoria: 'Back-end', itens: [] },
-    { categoria: 'Banco de dados', itens: [] },
-    { categoria: 'Ferramentas', itens: ['Git', 'Figma'] },
+    { categoria: 'Front-end', itens: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'] },
+    { categoria: 'Back-end', itens: ['Python', 'FastAPI', 'Node.js'] },
+    { categoria: 'Banco de dados', itens: ['PostgreSQL', 'MySQL'] },
+    { categoria: 'Ferramentas', itens: ['Git', 'GitHub', 'VS Code'] },
     { categoria: 'Inteligência Artificial', itens: [] },
   ],
 

@@ -1,0 +1,173 @@
+/* =========================================================
+   Habilidades — painel de "patrocinadores" (logos por stack)
+   ========================================================= */
+
+.painel {
+  /* Tema claro: logos grafite sobre placas levemente claras */
+  --marca-cor: #1b2420;
+  --marca-nome: #42504a;
+  --painel-fundo: rgb(255 255 255 / 0.5);
+  --painel-linha: var(--borda);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px; /* o fundo do painel aparece entre as placas como linhas finas */
+  overflow: hidden;
+  border: 1px solid var(--painel-linha);
+  border-radius: 20px;
+  background: var(--painel-linha);
+  box-shadow: var(--sombra);
+}
+
+:root[data-tema='escuro'] .painel {
+  /* Tema escuro: logos claros sobre placas discretamente mais claras que a página */
+  --marca-cor: #e8efec;
+  --marca-nome: #a9bab3;
+  --painel-fundo: #0f1513;
+  --painel-linha: rgb(255 255 255 / 0.07);
+}
+
+/* Cada stack ocupa espaço proporcional ao número de marcas:
+   Front-end (5) numa linha; Back-end (3) + Banco (2) na seguinte; e assim por diante. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  flex: var(--itens) 1 calc(var(--itens) * 150px);
+  min-width: min(100%, 280px);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--painel-fundo);
+}
+
+.stack__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease) calc(var(--g) * 120ms);
+}
+
+.stack__titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.stack__numero {
+  color: var(--primaria);
+}
+
+.stack__total {
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.stack__marcas {
+  display: grid;
+  grid-template-columns: repeat(var(--itens), minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Marca ---------- */
+.marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  padding: 0.5rem 0.25rem;
+  color: var(--marca-cor);
+  text-align: center;
+  /* entrada: escala + opacidade, escalonada por stack e por marca */
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.55s var(--ease);
+  transition-delay: calc(var(--g) * 120ms + var(--i) * 70ms);
+}
+
+.stack[data-visivel='true'] .stack__topo,
+.stack[data-visivel='true'] .marca {
+  opacity: 1;
+  transform: none;
+}
+
+.marca__logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  /* altura base ajustada pelo "peso" visual de cada marca (--escala) */
+  height: calc(clamp(32px, 3.6vw, 46px) * var(--escala, 1));
+  opacity: 0.82;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.marca__sem-logo {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 3.6vw, 46px);
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.marca__nome {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--marca-nome);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+/* Hover: leve destaque e elevação */
+.marca:hover .marca__logo,
+.marca:hover .marca__sem-logo {
+  opacity: 1;
+  transform: translateY(-3px) scale(1.05);
+}
+
+.marca:hover .marca__nome {
+  color: var(--marca-cor);
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 640px) {
+  .stack__marcas {
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    row-gap: 1.4rem;
+  }
+  .marca__nome {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack__topo,
+  .marca {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
