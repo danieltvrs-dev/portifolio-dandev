@@ -224,77 +224,6 @@
   color: var(--texto-suave);
 }
 
-/* ---------- Sobre mim ---------- */
-.sobre {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
-}
-
-.sobre .secao__cabecalho {
-  margin-bottom: 1.25rem;
-}
-
-.sobre__resumo {
-  max-width: 36em;
-  margin-bottom: 1.75rem;
-  font-size: 1.07rem;
-  color: var(--texto-suave);
-}
-
-.sobre__fatos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.fato {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.25rem;
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  transition:
-    transform 0.35s var(--ease),
-    border-color 0.35s var(--ease),
-    box-shadow 0.35s var(--ease),
-    opacity 0.7s var(--ease) var(--atraso, 0ms);
-}
-
-.fato:hover {
-  transform: translateY(-3px);
-  border-color: rgb(var(--primaria-rgb) / 0.5);
-  box-shadow: var(--sombra-forte);
-}
-
-.fato__icone {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 0.5rem;
-  border-radius: 12px;
-  background: var(--primaria-suave);
-  color: var(--primaria);
-}
-
-.fato__rotulo {
-  font-family: var(--fonte-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
-
-.fato__valor {
-  font-weight: 650;
-  line-height: 1.35;
-}
-
 /* ---------- Habilidades ---------- */
 .habilidades {
   display: grid;
@@ -512,7 +441,6 @@
 }
 
 /* Cards que também "aparecem": entrada escalonada + hover rápido */
-.revelar.fato,
 .revelar.habilidade {
   transition:
     opacity 0.7s var(--ease) var(--atraso, 0ms),
@@ -522,12 +450,6 @@
 }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 880px) {
-  .sobre {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 720px) {
   .hero {
     min-height: 0;
@@ -551,12 +473,6 @@
     width: calc(100% + 1rem);
     transform: none;
     opacity: 0.08;
-  }
-}
-
-@media (max-width: 420px) {
-  .sobre__fatos {
-    grid-template-columns: 1fr;
   }
 }
 

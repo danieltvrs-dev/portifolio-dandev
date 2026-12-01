@@ -1,0 +1,71 @@
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import Icone from '../home/Icones.jsx'
+
+/**
+ * Página "Sobre mim" que abre DENTRO da tela do notebook, no fim da cena.
+ * É conteúdo real (lido por leitores de tela). Enquanto não está visível,
+ * fica inerte: não recebe foco nem cliques.
+ */
+export default function TelaSobre({ perfil, ativo }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (ref.current) ref.current.inert = !ativo
+  }, [ativo])
+
+  // Só informações que já existem no perfil
+  const fatos = [
+    { icone: 'formacao', rotulo: 'Formação', valor: perfil.formacao },
+    { icone: 'atuacao', rotulo: 'Atuação', valor: perfil.profissao },
+    { icone: 'area', rotulo: 'Área', valor: perfil.area },
+    { icone: 'foco', rotulo: 'Foco atual', valor: perfil.cargo },
+  ].filter((f) => f.valor)
+
+  return (
+    <div ref={ref} className="pagina">
+      <div className="pagina__barra" aria-hidden="true">
+        <span className="tela__botoes">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span className="pagina__url">localhost:5173/#/sobre</span>
+      </div>
+
+      <div className="pagina__conteudo">
+        <div className="pagina__texto">
+          <p className="pagina__rotulo">01 · Sobre mim</p>
+          <h2 id="sobre-titulo" className="pagina__titulo">
+            Quem é {perfil.nome}
+          </h2>
+          <p className="pagina__resumo">{perfil.resumo}</p>
+          <div className="pagina__acoes">
+            <Link to="/" state={{ secao: 'contato' }} className="botao botao--primario botao--seta">
+              Entrar em contato
+              <Icone nome="seta" tamanho={16} />
+            </Link>
+            {perfil.curriculo && (
+              <a href={perfil.curriculo} target="_blank" rel="noreferrer" className="botao">
+                Ver currículo <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <ul className="pagina__fatos">
+          {fatos.map((f) => (
+            <li key={f.rotulo} className="pagina__fato">
+              <span className="pagina__fato-icone">
+                <Icone nome={f.icone} tamanho={18} />
+              </span>
+              <span className="pagina__fato-rotulo">{f.rotulo}</span>
+              <span className="pagina__fato-valor">{f.valor}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}

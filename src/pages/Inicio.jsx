@@ -61,7 +61,9 @@ export default function Inicio() {
       if (id === 'inicio') {
         window.scrollTo({ top: 0, behavior: comportamento })
       } else {
-        document.getElementById(id)?.scrollIntoView({ behavior: comportamento, block: 'start' })
+        // "sobre" leva à página já aberta na tela do notebook; "sobre-cena" ao começo da cena
+        const alvo = { sobre: 'sobre-destino', 'sobre-cena': 'sobre' }[id] ?? id
+        document.getElementById(alvo)?.scrollIntoView({ behavior: comportamento, block: 'start' })
       }
     })
     return () => cancelAnimationFrame(quadro)

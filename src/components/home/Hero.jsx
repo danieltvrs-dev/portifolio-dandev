@@ -46,7 +46,7 @@ export default function Hero({ perfil }) {
         </Link>
       </div>
 
-      <Link to="/" state={{ secao: 'sobre' }} className="rolar-indicador">
+      <Link to="/" state={{ secao: 'sobre-cena' }} className="rolar-indicador">
         <span className="rolar-indicador__mouse" aria-hidden="true">
           <span />
         </span>

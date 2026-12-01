@@ -1,14 +1,25 @@
 /* =========================================================
    Cena "Sobre mim" — notebook em CSS 3D controlado pela rolagem
    Variáveis escritas pelo JS no palco:
-     --aparecer, --luz, --tela-cheia, --boas-vindas, --progresso-cena
+     --aparecer, --luz, --tela-cheia, --sobre, --progresso-cena
    ========================================================= */
 
 /* Contêiner alto: a rolagem dentro dele "passa o filme" */
 .cinema {
+  --altura-cinema: 380vh;
   position: relative;
-  height: 380vh;
+  height: var(--altura-cinema);
   margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+/* Ponto da rolagem com a página "Sobre mim" aberta (destino do menu) */
+.cinema__destino {
+  position: absolute;
+  left: 0;
+  top: calc((var(--altura-cinema) - (100svh - 64px)) * var(--ponto-sobre, 0.95));
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: 64px;
 }
 
 /* Palco fixo enquanto a cena acontece, de ponta a ponta da tela */
@@ -309,6 +320,7 @@
 }
 
 .tela__display {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -318,6 +330,15 @@
   color: #d7e3de;
   font-family: var(--fonte-mono);
   font-size: 1.85cqw;
+}
+
+/* Camada do editor: some quando a página "Sobre mim" abre */
+.tela__editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: calc(1 - var(--sobre, 0));
+  transform: scale(calc(1 - var(--sobre, 0) * 0.03));
 }
 
 .tela__barra {
@@ -414,61 +435,178 @@
   color: #5eead4;
 }
 
+/* ---------- Página "Sobre mim" dentro da tela ---------- */
+.pagina {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 100% 0%, var(--brilho), transparent 70%),
+    var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: max(1.45cqw, 12px);
+  line-height: 1.5;
+  opacity: var(--sobre, 0);
+  transform: translateY(calc((1 - var(--sobre, 0)) * 3cqw));
+}
+
+.pagina__barra {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  flex-shrink: 0;
+  height: 4.4cqw;
+  min-height: 26px;
+  padding: 0 1.6cqw;
+  border-bottom: 1px solid var(--borda);
+  background: var(--superficie-2);
+}
+
+.pagina__url {
+  flex: 1;
+  max-width: 50%;
+  padding: 0.15em 0.9em;
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: var(--fonte-mono);
+  font-size: 0.78em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pagina__conteudo {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 3cqw;
+  padding: 3.5cqw 4cqw;
+  overflow-y: auto;
+}
+
+.pagina__rotulo {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primaria);
+}
+
+.pagina__titulo {
+  margin: 0.35em 0 0.55em;
+  font-size: 2.3em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pagina__resumo {
+  margin: 0 0 1.4em;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.pagina__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.pagina__acoes .botao {
+  min-height: 2.6em;
+  padding: 0.5em 1em;
+  font-size: 0.95em;
+}
+
+.pagina__fatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina__fato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 1em;
+  border: 1px solid var(--borda);
+  border-radius: 0.9em;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.pagina__fato:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--primaria-rgb) / 0.5);
+}
+
+.pagina__fato-icone {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  margin-bottom: 0.35em;
+  border-radius: 0.6em;
+  background: var(--primaria-suave);
+  color: var(--primaria);
+}
+
+.pagina__fato-rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 0.66em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.pagina__fato-valor {
+  font-size: 0.95em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* Tela estreita (celular): uma coluna */
+@container (max-width: 560px) {
+  .pagina__conteudo {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 1.2em;
+    padding: 1.2em;
+  }
+  .pagina__titulo {
+    font-size: 1.7em;
+  }
+}
+
+
 /* ---------- Tela 2D (a câmera "dentro" do notebook) ---------- */
 .cinema__tela-cheia {
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 50%;
-  opacity: calc(var(--tela-cheia, 0) * (1 - var(--boas-vindas, 0) * 0.85));
-  transform: translate(-50%, -50%) scale(calc(1 - var(--boas-vindas, 0) * 0.06));
+  opacity: var(--tela-cheia, 0);
+  transform: translate(-50%, -50%);
   border-radius: 1.5%;
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
   pointer-events: none;
 }
 
-/* ---------- Boas-vindas ---------- */
-.cinema__boas-vindas {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.75rem;
-  padding: 1.5rem;
-  text-align: center;
-  opacity: var(--boas-vindas, 0);
-  transform: translateY(calc((1 - var(--boas-vindas, 0)) * 28px));
-  pointer-events: none;
-}
-
-.cinema__hello {
-  margin: 0;
-  font-family: var(--fonte-mono);
-  font-size: clamp(2.4rem, 8vw, 6.2rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  background: linear-gradient(95deg, var(--primaria), color-mix(in srgb, var(--primaria) 50%, var(--texto)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.cinema__prazer {
-  margin: 0;
-  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
-  color: var(--texto);
-}
-
-.cinema__continuar {
-  margin: 1rem 0 0;
-  font-family: var(--fonte-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
+.cinema__tela-cheia--sobre {
+  pointer-events: auto;
 }
 
 /* ---------- Celular: código maior, quebrando linha ---------- */
@@ -484,11 +622,7 @@
     overflow-wrap: anywhere;
   }
   .cinema {
-    height: 340vh;
-  }
-  .cinema__continuar {
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    --altura-cinema: 340vh;
   }
 }
 
@@ -519,17 +653,17 @@
   top: auto;
   /* tamanho fixo: aqui não há palco 3D para medir */
   width: min(760px, calc(100vw - 2.5rem)) !important;
-  height: auto !important;
-  aspect-ratio: 100 / 64;
+  height: min(85svh, 620px) !important;
   opacity: 1;
   transform: none;
 }
 
-.cinema--estatico .cinema__boas-vindas {
-  position: relative;
-  inset: auto;
-  opacity: 1;
-  transform: none;
+.cinema--estatico .cinema__destino {
+  top: 0;
+}
+
+.cinema--estatico .tela__editor {
+  display: none;
 }
 
 @keyframes tela-cursor {

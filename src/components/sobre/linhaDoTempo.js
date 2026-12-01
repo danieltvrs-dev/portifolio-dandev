@@ -3,15 +3,19 @@
 // Lógica pura (sem React), fácil de ajustar: mude os trechos em MARCOS.
 
 export const MARCOS = {
-  entrada: [0, 0.3], // notebook vem de longe girando
-  abertura: [0.26, 0.5], // tampa abre
-  luz: [0.38, 0.54], // tela acende
-  zoom: [0.5, 0.66], // câmera se aproxima da tela
-  telaCheia: [0.62, 0.68], // passa para a tela nítida em 2D
-  digitacao: [0.67, 0.84], // código digitado conforme a rolagem
-  terminal: [0.84, 0.87], // saída "Hello, World!"
-  boasVindas: [0.88, 0.97], // mensagem de boas-vindas
+  entrada: [0, 0.26], // notebook vem de longe girando
+  abertura: [0.22, 0.44], // tampa abre
+  luz: [0.34, 0.48], // tela acende
+  zoom: [0.44, 0.6], // câmera se aproxima da tela
+  telaCheia: [0.56, 0.62], // passa para a tela nítida em 2D
+  digitacao: [0.61, 0.74], // código digitado conforme a rolagem
+  terminal: [0.75, 0.78], // saída "Hello, World!"
+  sobre: [0.82, 0.9], // a tela abre a página "Sobre mim"
 }
+
+// Ponto da rolagem em que a página "Sobre mim" já está aberta e parada
+// (o link "Sobre mim" do menu leva para cá)
+export const PONTO_SOBRE = 0.95
 
 const limitar = (v) => Math.min(1, Math.max(0, v))
 const trecho = (p, [a, b]) => limitar((p - a) / (b - a))
@@ -58,9 +62,10 @@ export function quadroDaCena(p, { W, H, D, vw, vh }) {
     aparecer: trecho(p, [0, 0.06]),
     luz: trecho(p, MARCOS.luz),
     telaCheia: trecho(p, MARCOS.telaCheia),
+    fimTelaCheia: MARCOS.telaCheia[1],
     digitado: trecho(p, MARCOS.digitacao),
     terminal: trecho(p, MARCOS.terminal),
-    boasVindas: suave(trecho(p, MARCOS.boasVindas)),
+    sobre: suave(trecho(p, MARCOS.sobre)),
     telaLargura: W * escalaFinal,
     telaAltura: H * escalaFinal,
   }
