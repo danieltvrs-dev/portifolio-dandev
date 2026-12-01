@@ -27,8 +27,8 @@ Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
 | Arquivo | O que tem |
 |---|---|
 | `perfil.js` | nome, cargo, resumo, habilidades e contatos |
-| `projetos.js` | lista de projetos (título, descrição, tecnologias, links) |
-| `videos.js` | vídeos (use o código depois de `watch?v=` no link do YouTube) |
+| `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com vídeo, detalhes, tecnologias, links e apresentação |
+| `videos.js` | vídeos avulsos. Vídeo de projeto vai no campo `video` do projeto e aparece sozinho na página Vídeos |
 | `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
 
 ## Crachá da Home

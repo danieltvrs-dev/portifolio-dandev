@@ -1,0 +1,117 @@
+import { Link, useParams } from 'react-router-dom'
+import { projetos } from '../data/projetos.js'
+import { useTitulo } from '../hooks/useTitulo.js'
+import VideoYoutube from '../components/VideoYoutube.jsx'
+import TecnologiaTag from '../components/TecnologiaTag.jsx'
+import LinkExterno from '../components/LinkExterno.jsx'
+import Icone from '../components/home/Icones.jsx'
+import NaoEncontrada from './NaoEncontrada.jsx'
+import '../styles/projeto.css'
+
+function extensao(caminho) {
+  return caminho.split('.').pop().toUpperCase()
+}
+
+// Página de um projeto: vídeo em destaque, descrição, tecnologias e links.
+export default function ProjetoDetalhe() {
+  const { id } = useParams()
+  const indice = projetos.findIndex((p) => p.id === id)
+  const projeto = projetos[indice]
+  useTitulo(projeto?.titulo ?? 'Projeto não encontrado')
+
+  if (!projeto) return <NaoEncontrada />
+
+  const anterior = projetos[(indice - 1 + projetos.length) % projetos.length]
+  const proximo = projetos[(indice + 1) % projetos.length]
+  const paragrafos = (projeto.detalhes ?? '').split(/\n\s*\n/).filter(Boolean)
+  const numero = `${String(indice + 1).padStart(2, '0')} / ${String(projetos.length).padStart(2, '0')}`
+
+  return (
+    <article className="projeto" aria-labelledby="projeto-titulo">
+      <nav className="projeto__trilha" aria-label="Você está em">
+        <Link to="/projetos">Projetos</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{projeto.titulo}</span>
+      </nav>
+
+      <header className="projeto__topo">
+        <p className="projeto__numero">Projeto {numero}</p>
+        <h1 id="projeto-titulo" className="projeto__titulo">
+          {projeto.titulo}
+        </h1>
+        <p className="projeto__resumo">{projeto.descricao}</p>
+
+        <ul className="projeto__tecs" aria-label="Tecnologias">
+          {projeto.tecnologias.map((t) => (
+            <TecnologiaTag key={t} nome={t} grande />
+          ))}
+        </ul>
+
+        <div className="acoes projeto__acoes">
+          {projeto.demo && (
+            <LinkExterno href={projeto.demo} className="botao botao--primario">
+              Ver aplicação
+            </LinkExterno>
+          )}
+          {projeto.codigo && <LinkExterno href={projeto.codigo}>Ver código</LinkExterno>}
+          {projeto.apresentacao && (
+            <a href={projeto.apresentacao} download className="botao">
+              Baixar apresentação ({extensao(projeto.apresentacao)})
+              <span aria-hidden="true"> ↓</span>
+            </a>
+          )}
+        </div>
+      </header>
+
+      <section className="projeto__video" aria-label="Vídeo do projeto">
+        {projeto.video ? (
+          <VideoYoutube youtubeId={projeto.video} titulo={projeto.titulo} className="projeto__player" />
+        ) : (
+          <div className="projeto__sem-video">
+            <span className="projeto__sem-video-icone" aria-hidden="true">
+              ▶
+            </span>
+            <p>O vídeo deste projeto ainda não foi publicado.</p>
+          </div>
+        )}
+      </section>
+
+      {paragrafos.length > 0 && (
+        <section className="projeto__sobre" aria-labelledby="projeto-sobre-titulo">
+          <h2 id="projeto-sobre-titulo" className="projeto__subtitulo">
+            Sobre o projeto
+          </h2>
+          {paragrafos.map((texto, i) => (
+            <p key={i}>{texto}</p>
+          ))}
+        </section>
+      )}
+
+      {projetos.length > 1 && (
+        <nav className="projeto__navegacao" aria-label="Outros projetos">
+          <Link to={`/projetos/${anterior.id}`} className="projeto__vizinho">
+            <span className="projeto__vizinho-rotulo">
+              <span aria-hidden="true">←</span> Projeto anterior
+            </span>
+            <span className="projeto__vizinho-titulo">{anterior.titulo}</span>
+          </Link>
+          <Link to={`/projetos/${proximo.id}`} className="projeto__vizinho projeto__vizinho--proximo">
+            <span className="projeto__vizinho-rotulo">
+              Próximo projeto <span aria-hidden="true">→</span>
+            </span>
+            <span className="projeto__vizinho-titulo">{proximo.titulo}</span>
+          </Link>
+        </nav>
+      )}
+
+      <p className="projeto__voltar">
+        <Link to="/projetos" className="botao">
+          <span className="projeto__voltar-seta" aria-hidden="true">
+            <Icone nome="seta" tamanho={16} />
+          </span>
+          Todos os projetos
+        </Link>
+      </p>
+    </article>
+  )
+}

@@ -2,8 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { perfil } from '../data/perfil.js'
 import { projetos } from '../data/projetos.js'
-import { videos } from '../data/videos.js'
-import { apresentacoes } from '../data/apresentacoes.js'
+import { listarVideos, listarApresentacoes } from '../data/midias.js'
 import { useTitulo } from '../hooks/useTitulo.js'
 import { useScrollSpy } from '../hooks/useScrollSpy.js'
 import { usePrefereMenosMovimento } from '../hooks/usePrefereMenosMovimento.js'
@@ -30,14 +29,14 @@ const secoes = [
     icone: '▶',
     titulo: 'Vídeos',
     texto: 'Demonstrações em vídeo dos meus projetos funcionando.',
-    total: videos.length,
+    total: listarVideos().length,
   },
   {
     para: '/apresentacoes',
     icone: '▤',
     titulo: 'Apresentações',
     texto: 'Slides em PPT de trabalhos e apresentações que fiz.',
-    total: apresentacoes.length,
+    total: listarApresentacoes().length,
   },
 ]
 

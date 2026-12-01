@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { projetos } from '../data/projetos.js'
 import CabecalhoPagina from '../components/CabecalhoPagina.jsx'
 import LinkExterno from '../components/LinkExterno.jsx'
+import TecnologiaTag from '../components/TecnologiaTag.jsx'
 import { useTitulo } from '../hooks/useTitulo.js'
 
 const TODAS = 'Todas'
@@ -21,7 +23,7 @@ export default function Projetos() {
     <>
       <CabecalhoPagina
         titulo="Projetos"
-        subtitulo="Aplicações que desenvolvi. Use o filtro para ver por tecnologia."
+        subtitulo="Aplicações que desenvolvi. Clique em um projeto para ver o vídeo e os detalhes."
       />
 
       <div className="filtros" role="group" aria-label="Filtrar projetos por tecnologia">
@@ -45,16 +47,27 @@ export default function Projetos() {
       <ul className="grade grade--2">
         {visiveis.map((p) => (
           <li key={p.id}>
-            <article className="card">
-              <h2 className="card__titulo">{p.titulo}</h2>
+            <article className="card card--projeto">
+              <h2 className="card__titulo">
+                {/* O link do título cobre o card inteiro */}
+                <Link to={`/projetos/${p.id}`} className="card__link-principal">
+                  {p.titulo}
+                </Link>
+              </h2>
               <p>{p.descricao}</p>
               <ul className="etiquetas" aria-label="Tecnologias">
                 {p.tecnologias.map((t) => (
-                  <li key={t} className="etiqueta etiqueta--pequena">
-                    {t}
-                  </li>
+                  <TecnologiaTag key={t} nome={t} />
                 ))}
               </ul>
+              {p.video && (
+                <p className="texto-suave texto-pequeno">
+                  <span aria-hidden="true">▶</span> Com vídeo de demonstração
+                </p>
+              )}
+              <span className="card__detalhes" aria-hidden="true">
+                Ver detalhes <span>→</span>
+              </span>
               <div className="acoes card__acoes">
                 {p.demo && (
                   <LinkExterno href={p.demo} className="botao botao--primario">

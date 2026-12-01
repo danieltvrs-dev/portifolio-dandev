@@ -1,4 +1,5 @@
-import { apresentacoes } from '../data/apresentacoes.js'
+import { Link } from 'react-router-dom'
+import { listarApresentacoes } from '../data/midias.js'
 import CabecalhoPagina from '../components/CabecalhoPagina.jsx'
 import LinkExterno from '../components/LinkExterno.jsx'
 import { useTitulo } from '../hooks/useTitulo.js'
@@ -12,6 +13,9 @@ function formatarData(aaaaMm) {
 function extensao(caminho) {
   return caminho.split('.').pop().toUpperCase()
 }
+
+// Apresentações dos projetos (projetos.js) + avulsas (apresentacoes.js)
+const apresentacoes = listarApresentacoes()
 
 export default function Apresentacoes() {
   useTitulo('Apresentações')
@@ -43,6 +47,11 @@ export default function Apresentacoes() {
                   )}
                 </div>
                 <div className="acoes">
+                  {a.projetoId && (
+                    <Link to={`/projetos/${a.projetoId}`} className="botao">
+                      Ver projeto <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                   {a.visualizar && (
                     <LinkExterno href={a.visualizar} className="botao botao--primario">
                       Ver online

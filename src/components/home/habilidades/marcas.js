@@ -10,6 +10,7 @@ import {
   siMysql,
   siGit,
   siGithub,
+  siVite,
 } from 'simple-icons'
 import { vscode, css3 } from './iconesExtras.js'
 
@@ -36,4 +37,12 @@ export const MARCAS = {
   Git: { ...si(siGit), escala: 0.9 },
   GitHub: { ...si(siGithub), escala: 0.92 },
   'VS Code': { ...vscode, escala: 0.9 },
+  Vite: { ...si(siVite), escala: 0.96 },
+}
+
+// Nomes alternativos usados nos projetos
+export const APELIDOS = { HTML: 'HTML5', CSS: 'CSS3', Node: 'Node.js', Tailwind: 'Tailwind CSS' }
+
+export function marcaDe(nome) {
+  return MARCAS[nome] ?? MARCAS[APELIDOS[nome]] ?? null
 }

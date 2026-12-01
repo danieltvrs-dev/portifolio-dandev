@@ -800,3 +800,90 @@ main:focus {
 .vazio .botao {
   margin-top: 1rem;
 }
+
+/* ===== Etiqueta de tecnologia (logo oficial + nome) ===== */
+.tec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--fundo-3);
+  color: var(--texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tec__logo {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.tec--grande {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.tec--grande .tec__logo {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ===== Card de projeto inteiro clicável (o link do título cobre o card) ===== */
+.card--projeto {
+  position: relative;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.card--projeto:hover {
+  transform: translateY(-4px);
+  border-color: rgb(var(--primaria-rgb) / 0.55);
+  box-shadow: var(--sombra-forte);
+}
+
+.card__link-principal {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link-principal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card__link-principal:focus-visible {
+  outline: none;
+}
+
+.card--projeto:has(.card__link-principal:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Botões do card ficam acima do link que cobre o card */
+.card--projeto .card__acoes {
+  position: relative;
+  z-index: 1;
+}
+
+.card__detalhes {
+  margin-top: auto;
+  color: var(--primaria);
+  font-weight: 700;
+}
+
+.card__detalhes span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.card--projeto:hover .card__detalhes span {
+  transform: translateX(4px);
+}
