@@ -118,6 +118,7 @@ export default function BadgeModal({ pessoa, monograma, origem, reduzir, onFecha
           foto={pessoa.foto}
           nome={pessoa.nome}
           monograma={monograma}
+          enquadramento={pessoa.fotoEnquadramento}
         />
 
         <div className="cracha-modal__info">

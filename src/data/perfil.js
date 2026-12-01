@@ -13,7 +13,10 @@ export const perfil = {
   // - foto: coloque sua foto em public/ (ex.: public/foto-daniel.jpg) e escreva 'foto-daniel.jpg'.
   //   Enquanto estiver vazio, o crachá mostra o monograma DT.
   // - curriculo: coloque o PDF em public/ (ex.: public/curriculo.pdf) e escreva 'curriculo.pdf'.
-  foto: '',
+  foto: 'profile.png',
+  // Enquadramento da foto (só o corte, a imagem não é alterada):
+  // zoom > 1 aproxima; foco é o ponto da foto que fica no centro do recorte (x y).
+  fotoEnquadramento: { zoom: 1.28, foco: '56% 22%' },
   curriculo: '',
   github: 'https://github.com/danieltvrs-dev',
   linkedin: 'https://www.linkedin.com/',

@@ -93,6 +93,7 @@ export default function HangingIDBadge({ pessoa }) {
                     foto={pessoa.foto}
                     nome={pessoa.nome}
                     monograma={monograma}
+                    enquadramento={pessoa.fotoEnquadramento}
                   />
 
                   <span className="cracha__nome">{pessoa.nome}</span>
