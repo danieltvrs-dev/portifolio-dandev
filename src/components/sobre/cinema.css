@@ -40,7 +40,35 @@
   --altura-cinema: 560vh;
   position: relative;
   height: var(--altura-cinema);
-  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+/* A seção termina exatamente onde a cena termina (sem faixa extra embaixo) */
+.secao.secao--cinema {
+  padding-bottom: 0;
+}
+
+/* Entrada e saída suaves: o estúdio se dissolve no fundo da página,
+   sem corte reto entre as seções */
+.secao.secao--cinema::before,
+.secao.secao--cinema::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: clamp(56px, 10vh, 110px);
+  pointer-events: none;
+}
+
+.secao.secao--cinema::before {
+  top: 0;
+  background: linear-gradient(var(--fundo), transparent);
+}
+
+.secao.secao--cinema::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--fundo));
 }
 
 /* Ponto da rolagem com a página "Sobre mim" aberta (destino do menu) */
@@ -64,9 +92,11 @@
   overflow: hidden;
   perspective: 1600px;
   perspective-origin: 50% 45%;
-  /* Variação tonal mínima + bordas mais escuras (vinheta) que levam o olhar ao centro */
+  /* Variação tonal mínima + laterais mais escuras (vinheta) que levam o olhar ao centro.
+     A vinheta é mais forte nas laterais, para as bordas de cima e de baixo
+     emendarem limpas com as outras seções. */
   background:
-    radial-gradient(ellipse 85% 80% at 50% 48%, transparent 50%, var(--vinheta) 100%),
+    radial-gradient(ellipse 80% 125% at 50% 48%, transparent 55%, var(--vinheta) 100%),
     radial-gradient(
       ellipse 60% 55% at 50% 47%,
       var(--estudio-centro) 0%,
@@ -78,7 +108,7 @@
 .cinema__legenda {
   position: absolute;
   z-index: 3;
-  top: 1.5rem;
+  top: clamp(4rem, 12vh, 7rem); /* abaixo do degradê de entrada da seção */
   left: max(1.25rem, calc(50vw - 550px + 1.25rem));
   display: flex;
   flex-direction: column;
