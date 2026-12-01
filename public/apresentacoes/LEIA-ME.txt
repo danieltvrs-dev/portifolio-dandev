@@ -1,0 +1,3 @@
+Coloque aqui os seus arquivos .pptx (ou .pdf).
+Depois, cadastre cada um em src/data/apresentacoes.js usando o caminho
+"apresentacoes/nome-do-arquivo.pptx".

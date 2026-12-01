@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+.DS_Store
+.claude/
+
+# Enunciado da PAS (material da faculdade) - mantido só localmente
+public/apresentacoes/pas-front-end.pptx

@@ -1,0 +1,45 @@
+# dandev — Portfólio
+
+Site de portfólio feito em **React** para a PAS da disciplina **Programação WEB Front-End** (ADS – 2º período).
+
+O site tem quatro páginas:
+
+- **Início**: apresentação, habilidades e atalhos para as seções
+- **Projetos**: cards com link da aplicação e do código, com filtro por tecnologia
+- **Vídeos**: vídeos do YouTube incorporados
+- **Apresentações**: arquivos PPT para baixar ou ver online
+
+## Como rodar
+
+```bash
+npm install
+npm run dev      # servidor de desenvolvimento
+npm run build    # gera a versão final na pasta dist/
+npm run preview  # testa a versão final
+```
+
+## Como editar o conteúdo
+
+Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
+
+| Arquivo | O que tem |
+|---|---|
+| `perfil.js` | nome, cargo, resumo, habilidades e contatos |
+| `projetos.js` | lista de projetos (título, descrição, tecnologias, links) |
+| `videos.js` | vídeos (use o código depois de `watch?v=` no link do YouTube) |
+| `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
+
+## Conceitos de IHC aplicados
+
+- **Visibilidade do estado do sistema**: o item do menu da página atual fica destacado, o título da aba muda conforme a página e o filtro informa quantos projetos foram encontrados.
+- **Consistência e padrões**: o mesmo cabeçalho, rodapé, cards e botões em todas as páginas.
+- **Controle e liberdade do usuário**: tema claro/escuro, filtros que podem ser desfeitos e uma página 404 com caminho de volta.
+- **Reconhecer em vez de lembrar**: menu sempre visível (fixo no topo) e ícones acompanhados de texto.
+- **Design minimalista**: cada página tem um só objetivo e uma hierarquia visual clara.
+- **Acessibilidade**: link "Pular para o conteúdo", foco visível, navegação por teclado, `aria-*` nos controles, contraste adequado, respeito a `prefers-reduced-motion` e layout responsivo (menu hambúrguer no celular).
+
+## Entrega (AVA)
+
+1. Rode `npm run build` para confirmar que o projeto compila.
+2. Compacte a pasta do projeto **sem** `node_modules` e `dist` (.zip ou .rar).
+3. Crie um arquivo `.txt` com o link do vídeo de apresentação.
