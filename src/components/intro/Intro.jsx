@@ -144,7 +144,7 @@ export default function Intro({ onRevelar, onConcluir }) {
         </div>
 
         <div className="intro__texto">
-          <p className="intro__titulo">Meu Portfólio</p>
+          <p className="intro__titulo">Projetos, vídeos e apresentações</p>
           <p className="intro__dica">
             <span className="intro__indicador" aria-hidden="true" />
             {toque ? 'Toque' : 'Clique'} na pasta para explorar
@@ -160,7 +160,7 @@ export default function Intro({ onRevelar, onConcluir }) {
       {/* Rodapé minimalista */}
       <footer className="intro__rodape" aria-hidden="true">
         <span>© {ANO} {perfil.nome}</span>
-        <span>Portfólio · Front-End</span>
+        <span>Todos os direitos reservados</span>
       </footer>
     </div>
   )
