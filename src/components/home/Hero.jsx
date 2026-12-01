@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icone from './Icones.jsx'
+import EditorCodigo from './editor/EditorCodigo.jsx'
 
 // Primeira frase do resumo (o texto completo fica em "Sobre mim")
 function primeiraFrase(texto) {
@@ -12,12 +13,9 @@ export default function Hero({ perfil }) {
 
   return (
     <section id="inicio" className="hero hero--com-cracha" aria-labelledby="hero-titulo">
-      {/* Elementos gráficos discretos */}
-      <div className="hero__fundo" aria-hidden="true">
-        <span className="hero__glifo hero__glifo--1">&lt;/&gt;</span>
-        <span className="hero__glifo hero__glifo--2">{'{ }'}</span>
-        <span className="hero__glifo hero__glifo--3">=&gt;</span>
-      </div>
+      {/* Fundo: grade de pontos + editor de código digitando sozinho */}
+      <div className="hero__fundo" aria-hidden="true" />
+      <EditorCodigo className="hero__editor" />
 
       {perfil.disponivel && (
         <p className="disponivel">

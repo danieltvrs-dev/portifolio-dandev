@@ -1,0 +1,270 @@
+/* =========================================================
+   Editor de código decorativo (fundo da Home)
+   Fica bem apagado (--editor-opacidade) e usa as cores do tema.
+   ========================================================= */
+
+.editor-fundo {
+  --editor-opacidade: 0.13;
+  /* Cores do realce de sintaxe, na família verde do portfólio */
+  --s-kw: #0f766e;
+  --s-str: #15803d;
+  --s-fn: #0e7490;
+  --s-tipo: #047857;
+  --s-num: #a16207;
+  --s-tag: #0f766e;
+  --s-attr: #0d9488;
+  --s-prop: #0e7490;
+  --s-com: #5b7068;
+
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--editor-opacidade);
+  /* Bordas se dissolvendo no fundo */
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 55%, transparent 100%);
+}
+
+:root[data-tema='escuro'] .editor-fundo {
+  --editor-opacidade: 0.12;
+  --s-kw: #5eead4;
+  --s-str: #86efac;
+  --s-fn: #67e8f9;
+  --s-tipo: #6ee7b7;
+  --s-num: #fcd34d;
+  --s-tag: #2dd4bf;
+  --s-attr: #99f6e4;
+  --s-prop: #a5f3fc;
+  --s-com: #6b8a80;
+}
+
+.editor {
+  overflow: hidden;
+  border: 1px solid var(--borda-forte);
+  border-radius: 14px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-forte);
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  color: var(--texto);
+}
+
+/* Barra de título */
+.editor__barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  background: var(--superficie-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+.editor__botoes {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 7px;
+}
+
+.editor__botoes span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--borda-forte);
+}
+
+.editor__botoes span:first-child {
+  background: var(--primaria);
+}
+
+.editor__titulo {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* Abas */
+.editor__abas {
+  display: flex;
+  overflow: hidden;
+  background: var(--fundo-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+.editor__aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-right: 1px solid var(--borda);
+  font-size: 12px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.editor__aba--ativa {
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: inset 0 2px 0 var(--primaria);
+  animation: aba-abrir 0.45s var(--ease) both;
+}
+
+.editor__icone {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--s-kw);
+}
+
+.editor__icone--css {
+  color: var(--s-fn);
+}
+
+.editor__icone--py {
+  color: var(--s-num);
+}
+
+.editor__icone--sql {
+  color: var(--s-str);
+}
+
+/* Área do código: mostra LINHAS_NA_TELA linhas e rola conforme digita */
+.editor__corpo {
+  --altura-linha: 1.65em;
+  height: calc(var(--altura-linha) * 14 + 24px);
+  overflow: hidden;
+  padding-block: 12px;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.editor__corpo--trocando {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.editor__rolagem {
+  display: flex;
+  transform: translateY(calc(var(--rolagem, 0) * var(--altura-linha) * -1));
+  transition: transform 0.6s var(--ease);
+}
+
+.editor__numeros {
+  flex-shrink: 0;
+  width: 3.2em;
+  margin: 0;
+  padding: 0 0.9em 0 0;
+  list-style: none;
+  text-align: right;
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
+
+.editor__numeros li {
+  height: var(--altura-linha);
+  line-height: var(--altura-linha);
+}
+
+.editor__numero--atual {
+  color: var(--texto);
+  opacity: 1;
+}
+
+.editor__codigo {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+}
+
+.editor__linha {
+  height: var(--altura-linha);
+  line-height: var(--altura-linha);
+  padding-left: 0.6em;
+}
+
+.editor__linha--atual {
+  background: rgb(var(--primaria-rgb) / 0.07);
+}
+
+/* Cursor piscando */
+.editor__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--primaria);
+  animation: cursor-piscar 1.05s steps(1) infinite;
+}
+
+/* Barra de status */
+.editor__status {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 5px 14px;
+  background: var(--primaria);
+  color: var(--primaria-texto);
+  font-size: 11px;
+}
+
+/* Realce de sintaxe */
+.s-kw {
+  color: var(--s-kw);
+  font-weight: 600;
+}
+.s-str {
+  color: var(--s-str);
+}
+.s-fn {
+  color: var(--s-fn);
+}
+.s-tipo {
+  color: var(--s-tipo);
+}
+.s-num {
+  color: var(--s-num);
+}
+.s-tag {
+  color: var(--s-tag);
+}
+.s-attr {
+  color: var(--s-attr);
+}
+.s-prop {
+  color: var(--s-prop);
+}
+.s-sel {
+  color: var(--s-fn);
+  font-weight: 600;
+}
+.s-com {
+  color: var(--s-com);
+  font-style: italic;
+}
+.s-pun {
+  color: var(--texto-suave);
+}
+
+@keyframes cursor-piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes aba-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor__cursor,
+  .editor__aba--ativa {
+    animation: none;
+  }
+}

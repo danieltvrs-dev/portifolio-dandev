@@ -34,32 +34,13 @@
   pointer-events: none;
 }
 
-.hero__glifo {
-  position: absolute;
-  font-family: var(--fonte-mono);
-  font-weight: 700;
-  color: rgb(var(--primaria-rgb) / 0.22);
-  animation: glifo-flutuar 9s ease-in-out infinite;
-}
-
-.hero__glifo--1 {
-  top: 16%;
-  left: 58%;
-  font-size: 1.5rem;
-}
-
-.hero__glifo--2 {
-  bottom: 22%;
-  left: 52%;
-  font-size: 1.15rem;
-  animation-delay: -3s;
-}
-
-.hero__glifo--3 {
-  top: 44%;
-  left: 70%;
-  font-size: 1rem;
-  animation-delay: -6s;
+/* Editor de código no fundo: entre o texto e o crachá, bem apagado */
+.hero__editor {
+  top: 6%;
+  left: 34%;
+  width: min(640px, 64vw);
+  transform: perspective(1400px) rotateY(-10deg) rotateX(3deg);
+  transform-origin: 0 50%;
 }
 
 /* Indicador de disponibilidade */
@@ -554,9 +535,17 @@
     font-size: 0.74rem;
   }
 
-  .hero__glifo,
   .rolar-indicador {
     display: none;
+  }
+
+  /* No celular o editor fica atrás do texto, ainda mais discreto */
+  .hero__editor {
+    top: 8rem;
+    left: -0.5rem;
+    width: calc(100% + 1rem);
+    transform: none;
+    opacity: 0.08;
   }
 }
 
@@ -593,22 +582,11 @@
   }
 }
 
-@keyframes glifo-flutuar {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .revelar {
     opacity: 1;
     transform: none;
   }
-  .hero__glifo,
   .disponivel__ponto::after,
   .rolar-indicador__mouse span {
     animation: none;
