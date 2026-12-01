@@ -1,8 +1,16 @@
 /* =========================================================
    Cena "Sobre mim" — notebook em CSS 3D controlado pela rolagem
    Variáveis escritas pelo JS no palco:
-     --aparecer, --luz, --tela-cheia, --sobre, --progresso-cena
+     --aparecer, --luz, --tela-cheia, --sobre, --progresso-cena,
+     --abertura, --aproximacao, --reflexo-x (iluminação)
    ========================================================= */
+
+/* Estúdio: grafite profundo, o mesmo nos dois temas */
+.secao.secao--cinema {
+  --estudio: #101312;
+  background: var(--estudio);
+  box-shadow: 0 0 0 100vmax var(--estudio);
+}
 
 /* Contêiner alto: a rolagem dentro dele "passa o filme" */
 .cinema {
@@ -33,6 +41,10 @@
   overflow: hidden;
   perspective: 1600px;
   perspective-origin: 50% 45%;
+  /* Variação tonal mínima + bordas mais escuras (vinheta) que levam o olhar ao centro */
+  background:
+    radial-gradient(ellipse 85% 80% at 50% 48%, transparent 50%, rgb(0 0 0 / 0.55) 100%),
+    radial-gradient(ellipse 60% 55% at 50% 47%, #171b1a 0%, #121615 45%, #101312 75%);
 }
 
 .cinema__legenda {
@@ -49,24 +61,33 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primaria);
+  color: #2dd4bf;
   opacity: calc(1 - var(--progresso-cena, 0) * 6);
 }
 
 .cinema__dica {
-  color: var(--texto-suave);
+  color: rgb(255 255 255 / 0.5);
   font-weight: 500;
   letter-spacing: 0.1em;
 }
 
-/* Luz suave atrás do notebook (some quando a câmera entra na tela) */
+/* Foco de luz difusa atrás do notebook, com halo verde bem discreto.
+   Fica mais forte quando a tampa abre e a tela acende. */
 .cinema__luz {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(42% 46% at 50% 50%, rgb(var(--primaria-rgb) / 0.18), transparent 70%),
-    radial-gradient(28% 30% at 50% 46%, rgb(255 255 255 / 0.06), transparent 70%);
-  opacity: calc(var(--aparecer, 0) * (1 - var(--tela-cheia, 0)));
+    radial-gradient(
+      ellipse 30% 34% at 50% 45%,
+      rgb(255 255 255 / calc(0.045 + var(--abertura, 0) * 0.045)),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 48% at 50% 48%,
+      rgb(45 212 191 / calc(0.035 + var(--luz, 0) * 0.05)),
+      transparent 74%
+    );
+  opacity: calc(var(--aparecer, 0) * (1 - var(--tela-cheia, 0) * 0.5));
   pointer-events: none;
 }
 
@@ -111,6 +132,34 @@
     inset 0 0 0 1px rgb(255 255 255 / 0.5),
     inset 0 -2px 6px rgb(0 0 0 / 0.12);
   transform: rotateX(90deg);
+}
+
+/* Reflexo que corre pela superfície conforme o notebook gira */
+.nb__base-topo::before,
+.nb__costas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.32) 48%, transparent 64%);
+  background-size: 260% 100%;
+  background-position: calc(var(--reflexo-x, 50) * 1%) 0;
+  pointer-events: none;
+}
+
+/* Luz da tela acesa refletindo no teclado */
+.nb__base-topo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgb(170 255 235 / calc(var(--luz, 0) * 0.22)),
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 .nb__teclado {
@@ -169,6 +218,7 @@
 
 .nb__base-frente {
   background: linear-gradient(180deg, #eceef0, #b4b8be 55%, #8f949a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
   transform: translateZ(calc(var(--D) / 2));
 }
 
@@ -211,8 +261,13 @@
   width: calc(var(--W) * 1.2);
   height: calc(var(--D) * 1.2);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.4), transparent 68%);
-  filter: blur(14px);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(0 0 0 / 0.75) 0%,
+    rgb(0 0 0 / 0.4) 32%,
+    transparent 68%
+  );
+  filter: blur(12px);
   transform: translateY(calc(var(--T) + 4px)) rotateX(90deg);
 }
 
@@ -247,7 +302,9 @@
 
 .nb__tela {
   overflow: hidden;
-  box-shadow: 0 0 0 1px #9ca0a6;
+  box-shadow:
+    0 0 0 1px #9ca0a6,
+    0 0 calc(var(--W) * 0.08) rgb(45 212 191 / calc(var(--luz, 0) * 0.22));
 }
 
 /* Tela começa apagada e acende aos poucos */
@@ -276,7 +333,8 @@
     linear-gradient(160deg, #dcdfe2, #b7bbc1 55%, #9a9fa6);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.55),
-    inset 0 0 calc(var(--W) * 0.02) rgb(0 0 0 / 0.08);
+    inset 0 0 calc(var(--W) * 0.02) rgb(0 0 0 / 0.08),
+    0 0 calc(var(--W) * 0.05) rgb(210 255 245 / 0.08);
   transform: translateZ(calc(var(--T) * -0.35)) rotateY(180deg);
 }
 
@@ -602,7 +660,9 @@
   opacity: var(--tela-cheia, 0);
   transform: translate(-50%, -50%);
   border-radius: 1.5%;
-  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+  box-shadow:
+    0 30px 80px -20px rgb(0 0 0 / 0.7),
+    0 0 60px rgb(45 212 191 / 0.06);
   pointer-events: none;
 }
 

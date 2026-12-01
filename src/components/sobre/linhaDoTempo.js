@@ -60,6 +60,10 @@ export function quadroDaCena(p, { W, H, D, vw, vh }) {
     notebook: `translate3d(0, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg) scale3d(${s.toFixed(4)}, ${s.toFixed(4)}, ${s.toFixed(4)})`,
     tampa: `rotateX(${angulo.toFixed(3)}deg)`,
     aparecer: trecho(p, [0, 0.06]),
+    // Para a iluminação acompanhar o movimento
+    abertura: a, // 0 fechado -> 1 aberto
+    aproximacao: z, // 0 longe -> 1 câmera dentro da tela
+    giro: ry, // -40° (de lado) -> 0° (de frente)
     luz: trecho(p, MARCOS.luz),
     telaCheia: trecho(p, MARCOS.telaCheia),
     fimTelaCheia: MARCOS.telaCheia[1],

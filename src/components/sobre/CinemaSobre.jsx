@@ -71,6 +71,10 @@ export default function CinemaSobre({ perfil }) {
       palco.style.setProperty('--tela-cheia', q.telaCheia.toFixed(3))
       palco.style.setProperty('--sobre', q.sobre.toFixed(3))
       palco.style.setProperty('--progresso-cena', p.toFixed(4))
+      // Iluminação sincronizada: abre a tampa -> mais luz; gira -> reflexo corre na superfície
+      palco.style.setProperty('--abertura', q.abertura.toFixed(3))
+      palco.style.setProperty('--aproximacao', q.aproximacao.toFixed(3))
+      palco.style.setProperty('--reflexo-x', (25 + ((q.giro + 40) / 40) * 50).toFixed(1))
 
       // No celular a tela fica estreita: depois que a câmera entra,
       // ela cresce na altura para o conteúdo caber com letra legível.
