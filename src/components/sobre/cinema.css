@@ -5,11 +5,34 @@
      --abertura, --aproximacao, --reflexo-x (iluminação)
    ========================================================= */
 
-/* Estúdio: grafite profundo, o mesmo nos dois temas */
+/* Estúdio. Claro: verde-acinzentado bem leve. Escuro: grafite profundo.
+   As cores da cena saem daqui, então o resto do CSS vale para os dois temas. */
 .secao.secao--cinema {
-  --estudio: #101312;
+  --estudio: #e6eeea;
+  --estudio-centro: #f7fbf9;
+  --estudio-meio: #edf4f0;
+  --vinheta: rgb(14 40 32 / 0.16);
+  --foco-luz: rgb(255 255 255 / 0.55);
+  --halo: 15 118 110;
+  --legenda: var(--primaria);
+  --legenda-dica: rgb(14 31 25 / 0.55);
+  /* contorno do notebook: no claro, sombra para destacar a silhueta prateada */
+  --contorno-nb: 0 calc(var(--W, 520px) * 0.04) calc(var(--W, 520px) * 0.09) rgb(14 40 32 / 0.22);
+
   background: var(--estudio);
   box-shadow: 0 0 0 100vmax var(--estudio);
+}
+
+:root[data-tema='escuro'] .secao.secao--cinema {
+  --estudio: #101312;
+  --estudio-centro: #171b1a;
+  --estudio-meio: #121615;
+  --vinheta: rgb(0 0 0 / 0.55);
+  --foco-luz: rgb(255 255 255 / 0.06);
+  --halo: 45 212 191;
+  --legenda: #2dd4bf;
+  --legenda-dica: rgb(255 255 255 / 0.5);
+  --contorno-nb: 0 0 calc(var(--W, 520px) * 0.05) rgb(210 255 245 / 0.08);
 }
 
 /* Contêiner alto: a rolagem dentro dele "passa o filme" */
@@ -43,8 +66,13 @@
   perspective-origin: 50% 45%;
   /* Variação tonal mínima + bordas mais escuras (vinheta) que levam o olhar ao centro */
   background:
-    radial-gradient(ellipse 85% 80% at 50% 48%, transparent 50%, rgb(0 0 0 / 0.55) 100%),
-    radial-gradient(ellipse 60% 55% at 50% 47%, #171b1a 0%, #121615 45%, #101312 75%);
+    radial-gradient(ellipse 85% 80% at 50% 48%, transparent 50%, var(--vinheta) 100%),
+    radial-gradient(
+      ellipse 60% 55% at 50% 47%,
+      var(--estudio-centro) 0%,
+      var(--estudio-meio) 45%,
+      var(--estudio) 75%
+    );
 }
 
 .cinema__legenda {
@@ -61,12 +89,12 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #2dd4bf;
+  color: var(--legenda);
   opacity: calc(1 - var(--progresso-cena, 0) * 6);
 }
 
 .cinema__dica {
-  color: rgb(255 255 255 / 0.5);
+  color: var(--legenda-dica);
   font-weight: 500;
   letter-spacing: 0.1em;
 }
@@ -77,17 +105,14 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(
-      ellipse 30% 34% at 50% 45%,
-      rgb(255 255 255 / calc(0.045 + var(--abertura, 0) * 0.045)),
-      transparent 72%
-    ),
+    radial-gradient(ellipse 30% 34% at 50% 45%, var(--foco-luz), transparent 72%),
     radial-gradient(
       ellipse 46% 48% at 50% 48%,
-      rgb(45 212 191 / calc(0.035 + var(--luz, 0) * 0.05)),
+      rgb(var(--halo) / calc(0.035 + var(--luz, 0) * 0.05)),
       transparent 74%
     );
-  opacity: calc(var(--aparecer, 0) * (1 - var(--tela-cheia, 0) * 0.5));
+  /* o foco cresce quando a tampa abre */
+  opacity: calc(var(--aparecer, 0) * (0.55 + var(--abertura, 0) * 0.45) * (1 - var(--tela-cheia, 0) * 0.5));
   pointer-events: none;
 }
 
@@ -334,7 +359,7 @@
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.55),
     inset 0 0 calc(var(--W) * 0.02) rgb(0 0 0 / 0.08),
-    0 0 calc(var(--W) * 0.05) rgb(210 255 245 / 0.08);
+    var(--contorno-nb);
   transform: translateZ(calc(var(--T) * -0.35)) rotateY(180deg);
 }
 
