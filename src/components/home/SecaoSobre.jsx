@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import CabecalhoSecao from './CabecalhoSecao.jsx'
 import Revelar from './Revelar.jsx'
 import Icone from './Icones.jsx'
+import CinemaSobre from '../sobre/CinemaSobre.jsx'
 
 export default function SecaoSobre({ perfil }) {
   // Só informações que já existem no perfil
@@ -13,7 +14,10 @@ export default function SecaoSobre({ perfil }) {
   ].filter((f) => f.valor)
 
   return (
-    <section id="sobre" className="secao secao--faixa" aria-labelledby="sobre-titulo">
+    <section id="sobre" className="secao secao--faixa secao--cinema" aria-labelledby="sobre-titulo">
+      {/* Abertura cinematográfica: notebook, editor e "Hello, World!" */}
+      <CinemaSobre perfil={perfil} />
+
       <div className="sobre">
         <Revelar className="sobre__texto">
           <CabecalhoSecao id="sobre-titulo" rotulo="01 · Sobre mim" titulo={`Quem é ${perfil.nome}`} />

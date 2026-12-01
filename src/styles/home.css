@@ -181,6 +181,11 @@
   scroll-margin-top: 64px;
 }
 
+/* Seção com a cena do notebook: o palco começa colado no cabeçalho */
+.secao--cinema {
+  padding-top: 0;
+}
+
 /* Duas seções seguidas sem faixa não somam o espaçamento */
 .secao:not(.secao--faixa) + .secao:not(.secao--faixa) {
   padding-top: 0;

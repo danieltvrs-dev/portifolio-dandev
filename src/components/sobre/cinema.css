@@ -1,0 +1,539 @@
+/* =========================================================
+   Cena "Sobre mim" — notebook em CSS 3D controlado pela rolagem
+   Variáveis escritas pelo JS no palco:
+     --aparecer, --luz, --tela-cheia, --boas-vindas, --progresso-cena
+   ========================================================= */
+
+/* Contêiner alto: a rolagem dentro dele "passa o filme" */
+.cinema {
+  position: relative;
+  height: 380vh;
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+/* Palco fixo enquanto a cena acontece, de ponta a ponta da tela */
+.cinema__palco {
+  position: sticky;
+  top: 64px;
+  width: 100vw;
+  height: calc(100svh - 64px);
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+}
+
+.cinema__legenda {
+  position: absolute;
+  z-index: 3;
+  top: 1.5rem;
+  left: max(1.25rem, calc(50vw - 550px + 1.25rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primaria);
+  opacity: calc(1 - var(--progresso-cena, 0) * 6);
+}
+
+.cinema__dica {
+  color: var(--texto-suave);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* Luz suave atrás do notebook (some quando a câmera entra na tela) */
+.cinema__luz {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 50% 50%, rgb(var(--primaria-rgb) / 0.18), transparent 70%),
+    radial-gradient(28% 30% at 50% 46%, rgb(255 255 255 / 0.06), transparent 70%);
+  opacity: calc(var(--aparecer, 0) * (1 - var(--tela-cheia, 0)));
+  pointer-events: none;
+}
+
+/* Grupo 3D do notebook (a perspective fica no palco) */
+.cinema__cena {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Notebook ---------- */
+.nb {
+  --W: min(520px, 78vw);
+  --H: calc(var(--W) * 0.64);
+  --D: calc(var(--W) * 0.66);
+  --T: calc(var(--W) * 0.028);
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nb__face {
+  position: absolute;
+}
+
+/* Base: caixa de 6 faces */
+.nb__base-topo {
+  left: calc(var(--W) / -2);
+  top: calc(var(--D) / -2);
+  width: var(--W);
+  height: var(--D);
+  border-radius: calc(var(--W) * 0.025);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, #d4d7db, #bfc3c8 55%, #b1b5bb);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 -2px 6px rgb(0 0 0 / 0.12);
+  transform: rotateX(90deg);
+}
+
+.nb__teclado {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  right: 8%;
+  height: 46%;
+  border-radius: calc(var(--W) * 0.008);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(var(--W) * 0.052),
+      #aeb2b8 calc(var(--W) * 0.052) calc(var(--W) * 0.058)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--W) * 0.046),
+      #aeb2b8 calc(var(--W) * 0.046) calc(var(--W) * 0.052)
+    ),
+    linear-gradient(180deg, #26292e, #1c1e22);
+  box-shadow: inset 0 0 0 2px #a9adb3;
+}
+
+.nb__touchpad {
+  position: absolute;
+  top: 61%;
+  left: 33%;
+  right: 33%;
+  height: 30%;
+  border-radius: calc(var(--W) * 0.012);
+  background: linear-gradient(180deg, #c6c9ce, #b9bdc2);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    inset 0 1px 2px rgb(0 0 0 / 0.15);
+}
+
+.nb__base-fundo {
+  left: calc(var(--W) / -2);
+  top: calc(var(--D) / -2);
+  width: var(--W);
+  height: var(--D);
+  border-radius: calc(var(--W) * 0.025);
+  background: #8c9096;
+  transform: translateY(var(--T)) rotateX(-90deg);
+}
+
+.nb__base-frente,
+.nb__base-tras {
+  left: calc(var(--W) / -2);
+  top: 0;
+  width: var(--W);
+  height: var(--T);
+  border-radius: 0 0 calc(var(--T) * 0.6) calc(var(--T) * 0.6);
+}
+
+.nb__base-frente {
+  background: linear-gradient(180deg, #eceef0, #b4b8be 55%, #8f949a);
+  transform: translateZ(calc(var(--D) / 2));
+}
+
+/* Entalhe para abrir a tampa */
+.nb__entalhe {
+  position: absolute;
+  top: 0;
+  left: 44%;
+  right: 44%;
+  height: 35%;
+  border-radius: 0 0 6px 6px;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.nb__base-tras {
+  background: #9a9ea4;
+  transform: translateZ(calc(var(--D) / -2)) rotateY(180deg);
+}
+
+.nb__base-lado {
+  left: calc(var(--D) / -2);
+  top: 0;
+  width: var(--D);
+  height: var(--T);
+  background: linear-gradient(90deg, #8f939a, #d6d9dd 50%, #8f939a);
+}
+
+.nb__base-lado--esq {
+  transform: translateX(calc(var(--W) / -2)) rotateY(-90deg);
+}
+
+.nb__base-lado--dir {
+  transform: translateX(calc(var(--W) / 2)) rotateY(90deg);
+}
+
+.nb__sombra {
+  position: absolute;
+  left: calc(var(--W) * -0.6);
+  top: calc(var(--D) * -0.6);
+  width: calc(var(--W) * 1.2);
+  height: calc(var(--D) * 1.2);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.4), transparent 68%);
+  filter: blur(14px);
+  transform: translateY(calc(var(--T) + 4px)) rotateX(90deg);
+}
+
+/* Tampa: gira na borda de trás da base */
+.nb__dobradica {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: translateY(-1px) translateZ(calc(var(--D) / -2));
+}
+
+.nb__tampa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-90deg);
+  will-change: transform;
+}
+
+.nb__tela,
+.nb__costas {
+  left: calc(var(--W) / -2);
+  top: calc(var(--H) * -1);
+  width: var(--W);
+  height: var(--H);
+  border-radius: calc(var(--W) * 0.025) calc(var(--W) * 0.025) calc(var(--W) * 0.008) calc(var(--W) * 0.008);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.nb__tela {
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #9ca0a6;
+}
+
+/* Tela começa apagada e acende aos poucos */
+.nb__apagada {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #050607;
+  opacity: calc(1 - var(--luz, 0));
+  pointer-events: none;
+}
+
+.nb__reflexo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.1), transparent 38%);
+  pointer-events: none;
+}
+
+.nb__costas {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 60% at 30% 20%, rgb(255 255 255 / 0.45), transparent 60%),
+    linear-gradient(160deg, #dcdfe2, #b7bbc1 55%, #9a9fa6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    inset 0 0 calc(var(--W) * 0.02) rgb(0 0 0 / 0.08);
+  transform: translateZ(calc(var(--T) * -0.35)) rotateY(180deg);
+}
+
+.nb__logo {
+  font-family: var(--fonte-mono);
+  font-size: calc(var(--W) * 0.06);
+  font-weight: 700;
+  color: rgb(var(--primaria-rgb) / 0.85);
+  text-shadow: 0 0 calc(var(--W) * 0.03) rgb(var(--primaria-rgb) / 0.5);
+}
+
+/* ---------- Tela do editor (3D e 2D) ---------- */
+.tela {
+  --s-kw: #5eead4;
+  --s-str: #86efac;
+  --s-fn: #67e8f9;
+  --s-tipo: #6ee7b7;
+  --s-num: #fcd34d;
+  --s-tag: #2dd4bf;
+  --s-attr: #99f6e4;
+  --s-prop: #a5f3fc;
+  --s-com: #6b8a80;
+
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  padding: 2.6cqw 2.6cqw 3cqw;
+  border-radius: 2.5cqw 2.5cqw 0.8cqw 0.8cqw;
+  background: #0a0b0d;
+}
+
+.tela__camera {
+  position: absolute;
+  top: 0.95cqw;
+  left: 50%;
+  width: 0.75cqw;
+  height: 0.75cqw;
+  margin-left: -0.375cqw;
+  border-radius: 50%;
+  background: #23272c;
+}
+
+.tela__display {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.8cqw;
+  background: #0f1513;
+  color: #d7e3de;
+  font-family: var(--fonte-mono);
+  font-size: 1.85cqw;
+}
+
+.tela__barra {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  flex-shrink: 0;
+  height: 4.4cqw;
+  padding: 0 1.6cqw;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  background: #17201d;
+  font-size: 1.45cqw;
+  color: #8ea39b;
+}
+
+.tela__botoes {
+  display: flex;
+  gap: 0.7cqw;
+}
+
+.tela__botoes span {
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: #2f3b37;
+}
+
+.tela__botoes span:first-child {
+  background: #2dd4bf;
+}
+
+.tela__codigo {
+  flex: 1;
+  min-height: 0;
+  padding: 1.6cqw 1.6cqw 1.6cqw 0;
+  overflow: hidden;
+}
+
+.tela__linha {
+  display: flex;
+  line-height: 1.55;
+}
+
+.tela__num {
+  flex-shrink: 0;
+  width: 4.6cqw;
+  padding-right: 1.4cqw;
+  text-align: right;
+  color: rgb(255 255 255 / 0.25);
+}
+
+.tela__conteudo {
+  min-width: 0;
+  white-space: pre;
+}
+
+.tela__cursor {
+  display: inline-block;
+  width: 0.22cqw;
+  min-width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: #2dd4bf;
+  animation: tela-cursor 1.05s steps(1) infinite;
+}
+
+.tela__terminal {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 1.2cqw 2cqw 1.4cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  background: #0b100e;
+  font-size: 1.6cqw;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(1cqw);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.tela__terminal--visivel {
+  opacity: 1;
+  transform: none;
+}
+
+.tela__prompt {
+  color: #8ea39b;
+}
+
+.tela__saida {
+  color: #5eead4;
+}
+
+/* ---------- Tela 2D (a câmera "dentro" do notebook) ---------- */
+.cinema__tela-cheia {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  opacity: calc(var(--tela-cheia, 0) * (1 - var(--boas-vindas, 0) * 0.85));
+  transform: translate(-50%, -50%) scale(calc(1 - var(--boas-vindas, 0) * 0.06));
+  border-radius: 1.5%;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+/* ---------- Boas-vindas ---------- */
+.cinema__boas-vindas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  opacity: var(--boas-vindas, 0);
+  transform: translateY(calc((1 - var(--boas-vindas, 0)) * 28px));
+  pointer-events: none;
+}
+
+.cinema__hello {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: clamp(2.4rem, 8vw, 6.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(95deg, var(--primaria), color-mix(in srgb, var(--primaria) 50%, var(--texto)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cinema__prazer {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  color: var(--texto);
+}
+
+.cinema__continuar {
+  margin: 1rem 0 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* ---------- Celular: código maior, quebrando linha ---------- */
+@media (max-width: 719px) {
+  .cinema__tela-cheia .tela__display {
+    font-size: max(1.85cqw, 10.5px);
+  }
+  .cinema__tela-cheia .tela__terminal {
+    font-size: max(1.6cqw, 10px);
+  }
+  .cinema__tela-cheia .tela__conteudo {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .cinema {
+    height: 340vh;
+  }
+  .cinema__continuar {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ---------- Redução de movimento: só o resultado, parado ---------- */
+.cinema--estatico {
+  height: auto;
+}
+
+.cinema--estatico .cinema__palco {
+  position: relative;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  height: auto;
+  padding-block: 4rem 2rem;
+}
+
+.cinema--estatico .cinema__legenda,
+.cinema--estatico .cinema__cena {
+  display: none;
+}
+
+.cinema--estatico .cinema__tela-cheia {
+  position: relative;
+  left: auto;
+  top: auto;
+  /* tamanho fixo: aqui não há palco 3D para medir */
+  width: min(760px, calc(100vw - 2.5rem)) !important;
+  height: auto !important;
+  aspect-ratio: 100 / 64;
+  opacity: 1;
+  transform: none;
+}
+
+.cinema--estatico .cinema__boas-vindas {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes tela-cursor {
+  50% {
+    opacity: 0;
+  }
+}
