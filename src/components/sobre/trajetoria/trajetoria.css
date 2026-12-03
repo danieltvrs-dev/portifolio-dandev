@@ -189,9 +189,9 @@
 .placa {
   display: inline-grid;
   place-items: center;
-  height: 3.4rem;
-  min-width: 3.4rem;
-  max-width: 11rem;
+  height: 4.2rem;
+  min-width: 4.2rem;
+  max-width: 12rem;
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--placa-borda);
   border-radius: 12px;
@@ -208,11 +208,17 @@
   opacity: 1;
 }
 
+/* Altura fixa: o logotipo cabe na placa preservando a proporção original */
 .placa img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  height: 3.2rem;
+  max-width: 10.5rem;
   object-fit: contain;
+}
+
+.placa--pequena img {
+  height: 1.6rem;
 }
 
 /* Sem arquivo oficial: só o nome, em texto (nunca um logo inventado) */

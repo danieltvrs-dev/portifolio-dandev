@@ -53,6 +53,8 @@ Créditos dos logos (versões oficiais monocromáticas):
 - [Simple Icons](https://simpleicons.org) — licença CC0 (pacote `simple-icons`).
 - VS Code e CSS3: [Devicon](https://devicon.dev) — licença MIT, Copyright (c) 2015 konpa.
 
+- Brasão de Nossa Senhora de Lourdes/SE (linha do tempo): [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brasao_nslourdes.svg), domínio público no Brasil (obra de governo municipal).
+
 Os logos são marcas de seus respectivos donos e aparecem apenas para indicar as tecnologias usadas.
 
 ## Conceitos de IHC aplicados

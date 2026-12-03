@@ -19,7 +19,12 @@ export const experiencias = [
       'Atuação na Sala do Empreendedor, prestando atendimento e orientação a empreendedores, apoiando processos relacionados à formalização e regularização de negócios, participando de ações de desenvolvimento econômico local e iniciativas em parceria com o Sebrae.',
     logos: [
       { nome: 'Sala do Empreendedor', arquivo: '' },
-      { nome: 'Prefeitura de Nossa Senhora de Lourdes', arquivo: '' },
+      {
+        nome: 'Prefeitura de Nossa Senhora de Lourdes',
+        // Brasão municipal — Wikimedia Commons (File:Brasao_nslourdes.svg),
+        // domínio público no Brasil (obra de governo municipal)
+        arquivo: 'experiencia/brasao-nossa-senhora-de-lourdes.svg',
+      },
     ],
     parceiros: [{ nome: 'Sebrae', arquivo: '' }],
   },
