@@ -3,8 +3,8 @@
    ========================================================= */
 
 .painel {
-  /* Tema claro: logos grafite sobre placas levemente claras */
-  --marca-cor: #1b2420;
+  /* Logos na cor de destaque (verde) do portfólio; nomes em tom neutro */
+  --marca-cor: var(--primaria);
   --marca-nome: #42504a;
   --painel-fundo: rgb(255 255 255 / 0.5);
   --painel-linha: var(--borda);
@@ -20,8 +20,7 @@
 }
 
 :root[data-tema='escuro'] .painel {
-  /* Tema escuro: logos claros sobre placas discretamente mais claras que a página */
-  --marca-cor: #e8efec;
+  /* Tema escuro: o verde vem da --primaria do tema escuro */
   --marca-nome: #a9bab3;
   --painel-fundo: #0f1513;
   --painel-linha: rgb(255 255 255 / 0.07);
@@ -114,7 +113,7 @@
   max-width: 100%;
   /* altura base ajustada pelo "peso" visual de cada marca (--escala) */
   height: calc(clamp(32px, 3.6vw, 46px) * var(--escala, 1));
-  opacity: 0.82;
+  opacity: 1; /* verde exato do tema */
   transition:
     opacity 0.3s var(--ease),
     transform 0.35s var(--ease);
@@ -129,7 +128,7 @@
   border-radius: 10px;
   font-family: var(--fonte-mono);
   font-weight: 700;
-  opacity: 0.82;
+  opacity: 1; /* verde exato do tema */
 }
 
 .marca__nome {
