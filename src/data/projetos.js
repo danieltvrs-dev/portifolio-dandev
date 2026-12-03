@@ -14,13 +14,123 @@
 // - destaque: true para aparecer na vitrine da página inicial (até 3)
 export const projetos = [
   {
+    id: 'curriculo-pdf',
+    titulo: 'Gerador de Currículo em PDF',
+    descricao:
+      'Aplicação fullstack para montar currículos e baixar em PDF compatível com sistemas ATS, com contas de usuário, três modelos visuais e melhoria de textos com IA.',
+    detalhes: `Aplicação fullstack em que cada pessoa cria sua conta, monta currículos a partir de um formulário e os baixa em PDF otimizado para sistemas ATS (Applicant Tracking Systems). Os currículos ficam salvos e podem ser gerados em três modelos visuais: Clássico, Moderno e Compacto.
+
+O botão "Melhorar com IA" usa o Google Gemini para sugerir uma nova versão do resumo profissional e das descrições de experiências e projetos, mostrando o antes e o depois para a pessoa decidir se aceita.
+
+No back-end, a API em FastAPI cuida da autenticação com JWT e refresh token em cookie httpOnly, da validação com Pydantic, da persistência com SQLAlchemy e da geração do PDF com ReportLab. O front-end usa React com TypeScript, Tailwind CSS e React Router.
+
+Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto para responder no primeiro acesso.`,
+    tecnologias: ['React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Google Gemini'],
+    demo: 'https://curriculo-pdf-eight.vercel.app',
+    codigo: 'https://github.com/danieltvrs-dev/curriculo-pdf',
+    video: '',
+    apresentacao: '',
+    imagem: '', // a aplicação abre na tela de login; coloque aqui uma captura do editor se quiser
+    destaque: true,
+  },
+  {
+    id: 'skytime',
+    titulo: 'Skytime',
+    descricao:
+      'Dashboard de clima para qualquer cidade do mundo, com previsão horária e diária, mapa interativo, hora local e recomendações do dia.',
+    detalhes: `Dashboard de clima pensado para ser lido com facilidade em qualquer tela. Mostra o clima atual, a previsão das próximas 24 horas e dos próximos dias, a chance de chuva, um mapa interativo e a hora local da cidade.
+
+Sobre os dados da Open-Meteo, o projeto acrescenta uma camada própria: resumo do dia em uma frase, sugestões do que levar, contagem regressiva para o próximo evento climático e os horários da hora dourada e da hora azul, calculados a partir do nascer e do pôr do sol.
+
+Tem busca de cidades com autocompletar, geolocalização, histórico de pesquisas salvo em PostgreSQL pela API em FastAPI, links compartilháveis por cidade, tema claro e escuro, troca de unidades e opção de reduzir animações.`,
+    tecnologias: ['React', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],
+    demo: 'https://skytimes.netlify.app',
+    codigo: 'https://github.com/danieltvrs-dev/skytime',
+    video: '',
+    apresentacao: '',
+    imagem: 'projetos/skytime.webp',
+    destaque: true,
+  },
+  {
+    id: 'conversor-moedas',
+    titulo: 'Conversor de Moedas',
+    descricao:
+      'Conversor fullstack em tempo real entre 10 moedas, incluindo Bitcoin, com histórico salvo em banco de dados e gráfico de variação da cotação.',
+    detalhes: `Projeto de estudo de desenvolvimento fullstack construído do zero, da arquitetura ao deploy: API em FastAPI, banco PostgreSQL e front-end em React.
+
+Converte valores em tempo real entre 10 moedas, como Real, Dólar, Euro, Libra, Iene e Bitcoin, com as cotações da AwesomeAPI. Mostra a cotação atual em destaque, indica a alta ou a baixa no período e traz um gráfico de variação de 7, 15 ou 30 dias.
+
+As conversões podem ser salvas em um histórico persistente no PostgreSQL. O front-end e o back-end estão publicados no Render, com o banco no Neon.
+
+Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto para responder no primeiro acesso.`,
+    tecnologias: ['React', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],
+    demo: 'https://conversormoedas-app.onrender.com',
+    codigo: 'https://github.com/danieltvrs-dev/conversormoedas-api',
+    video: '',
+    apresentacao: '',
+    imagem: 'projetos/conversor-moedas.webp',
+    destaque: true,
+  },
+  {
+    id: 'cygnus',
+    titulo: 'Cygnus',
+    descricao:
+      'Simulador de plataforma de streaming feito com HTML, CSS e JavaScript puros, com dados reais de filmes e séries da API do TMDB.',
+    detalhes: `Interface de plataforma de streaming construída do zero com HTML, CSS e JavaScript puros, sem frameworks nem bibliotecas, com dados reais de filmes e séries vindos da API do TMDB.
+
+Inclui telas de login e cadastro com validação, seleção de perfil com avatares, modo infantil, destaque com avanço automático, carrosséis por gênero, Top 10, busca em tempo real, catálogo, detalhes e minha lista.
+
+O nome faz referência ao Cygnus X-1, o primeiro buraco negro confirmado, tema da tela de abertura animada inteiramente em CSS. Projeto com fins educacionais, sem finalidade comercial.`,
+    tecnologias: ['HTML5', 'CSS3', 'JavaScript', 'API REST'],
+    demo: 'https://cygnusx1.netlify.app/',
+    codigo: 'https://github.com/danieltvrs-dev/cygnus',
+    video: '',
+    apresentacao: '',
+    imagem: 'projetos/cygnus.webp',
+    destaque: false,
+  },
+  {
+    id: 'ipe-mercado',
+    titulo: 'IpêMercado',
+    descricao:
+      'Simulação de marketplace com catálogo, carrinho, cupons, frete, login e checkout em etapas, feita em HTML, CSS e JavaScript puros.',
+    detalhes: `Simulação de um marketplace brasileiro com identidade visual própria, inspirada na cor do ipê-amarelo. São 10 páginas construídas sem framework e sem etapa de build.
+
+O foco foi implementar os fluxos completos de um e-commerce: catálogo com busca e filtros, favoritos, carrinho, cupons, cálculo de frete, autenticação, checkout em etapas, pedido confirmado e histórico de compras. Os produtos vêm da API DummyJSON.
+
+No caminho, pratiquei manipulação do DOM, fetch com async/await, delegação de eventos, eventos customizados entre módulos, localStorage e sessionStorage, IntersectionObserver e CSS moderno com variáveis, Grid e clamp().`,
+    tecnologias: ['HTML5', 'CSS3', 'JavaScript', 'API REST'],
+    demo: 'https://ipe-ecommerce.netlify.app/',
+    codigo: 'https://github.com/danieltvrs-dev/ipe-e-commerce',
+    video: '',
+    apresentacao: '',
+    imagem: 'projetos/ipe-mercado.webp',
+    destaque: false,
+  },
+  {
+    id: 'ntc-bank',
+    titulo: 'NTC Bank',
+    descricao:
+      'Interface de banco digital com login, cadastro em etapas, dashboard, extrato, cartão, pagamento e perfil, em HTML, CSS e JavaScript.',
+    detalhes: `Interface completa de um banco digital, com sete telas navegáveis: login, cadastro em três etapas com validação e máscaras, dashboard com saldo e gráfico semanal, extrato com resumo de receitas e despesas, cartão, pagamento e perfil.
+
+Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado numérico funcional na tela de pagamento e confirmação com tela de sucesso. O visual usa glassmorphism, variáveis CSS e animações.`,
+    tecnologias: ['HTML5', 'CSS3', 'JavaScript'],
+    demo: 'https://ntcbank.netlify.app',
+    codigo: 'https://github.com/danieltvrs-dev/ntcbank',
+    video: '',
+    apresentacao: '',
+    imagem: 'projetos/ntc-bank.webp',
+    destaque: false,
+  },
+  {
     id: 'portfolio',
     titulo: 'Portfólio Pessoal',
     descricao:
       'Site pessoal que reúne meus projetos, vídeos e apresentações, feito em React com rotas, tema claro/escuro, layout responsivo e cuidado com acessibilidade.',
     detalhes: `Portfólio desenvolvido em React para a PAS de Programação WEB Front-End, reunindo meus projetos, vídeos e apresentações.
 
-A experiência começa com uma tela de entrada em que uma pasta 3D se abre, passa por um crachá interativo com física de pêndulo e por uma cena em CSS 3D controlada pela rolagem, em que um notebook se abre e apresenta a seção "Sobre mim".
+A experiência começa com uma tela de entrada em que uma pasta 3D se abre, passa por um crachá interativo com física de pêndulo e por uma cena em CSS 3D controlada pela rolagem, em que um notebook se abre e apresenta a seção "Sobre mim" e a minha trajetória.
 
 O site tem tema claro e escuro, layout responsivo e recursos de acessibilidade, como navegação por teclado e respeito à preferência de redução de movimento.`,
     tecnologias: ['React', 'JavaScript', 'CSS3', 'Vite'],
@@ -29,53 +139,6 @@ O site tem tema claro e escuro, layout responsivo e recursos de acessibilidade, 
     video: '', // coloque aqui o vídeo da Ação 3 quando gravar
     apresentacao: '',
     imagem: 'projetos/portfolio.webp', // screenshot real da página inicial
-    destaque: true,
-  },
-
-  // ---- EXEMPLOS: substitua pelos seus projetos reais ----
-  {
-    id: 'lista-tarefas',
-    titulo: 'Lista de Tarefas',
-    descricao: 'Aplicação para cadastrar, concluir e filtrar tarefas, com dados salvos no navegador.',
-    detalhes: `[Exemplo] Conte aqui o objetivo do projeto e o problema que ele resolve.
-
-Descreva as principais funcionalidades, os desafios que você enfrentou e o que aprendeu.`,
-    tecnologias: ['React', 'JavaScript', 'LocalStorage'],
-    demo: 'https://example.com/',
-    codigo: 'https://github.com/',
-    video: 'GBfnNzMdPQk', // exemplo: vídeo do material de apoio da disciplina
-    apresentacao: '',
-    imagem: '',
-    destaque: false,
-  },
-  {
-    id: 'landing-page',
-    titulo: 'Landing Page Responsiva',
-    descricao: 'Página de apresentação de produto construída com HTML e CSS puros, mobile first.',
-    detalhes: `[Exemplo] Conte aqui o objetivo do projeto e o problema que ele resolve.
-
-Descreva as principais funcionalidades, os desafios que você enfrentou e o que aprendeu.`,
-    tecnologias: ['HTML5', 'CSS3'],
-    demo: 'https://example.com/',
-    codigo: 'https://github.com/',
-    video: '',
-    apresentacao: '',
-    imagem: '',
-    destaque: false,
-  },
-  {
-    id: 'consulta-cep',
-    titulo: 'Consulta de CEP',
-    descricao: 'Busca de endereço a partir do CEP consumindo a API pública ViaCEP.',
-    detalhes: `[Exemplo] Conte aqui o objetivo do projeto e o problema que ele resolve.
-
-Descreva as principais funcionalidades, os desafios que você enfrentou e o que aprendeu.`,
-    tecnologias: ['JavaScript', 'API REST', 'HTML5'],
-    demo: 'https://example.com/',
-    codigo: 'https://github.com/',
-    video: '',
-    apresentacao: '',
-    imagem: '',
     destaque: false,
   },
 ]

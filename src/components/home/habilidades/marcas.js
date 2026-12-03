@@ -11,6 +11,7 @@ import {
   siGit,
   siGithub,
   siVite,
+  siTypescript,
 } from 'simple-icons'
 import { vscode, css3 } from './iconesExtras.js'
 
@@ -38,6 +39,7 @@ export const MARCAS = {
   GitHub: { ...si(siGithub), escala: 0.92 },
   'VS Code': { ...vscode, escala: 0.9 },
   Vite: { ...si(siVite), escala: 0.96 },
+  TypeScript: { ...si(siTypescript), escala: 0.84 },
 }
 
 // Nomes alternativos usados nos projetos
