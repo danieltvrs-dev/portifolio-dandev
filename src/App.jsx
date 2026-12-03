@@ -14,7 +14,11 @@ export default function App() {
   // ativa: intro na tela, portfólio já montado por baixo (invisível)
   // revelando: portfólio aparece enquanto a intro some
   // concluida: intro removida
-  const [intro, setIntro] = useState('ativa')
+  // ?intro=0 na URL abre o site direto, sem a tela de entrada
+  // (ex.: http://localhost:5173/?intro=0#/projetos)
+  const [intro, setIntro] = useState(() =>
+    new URLSearchParams(window.location.search).get('intro') === '0' ? 'concluida' : 'ativa'
+  )
   const appRef = useRef(null)
 
   // Enquanto a intro está ativa, o portfólio não recebe foco nem cliques

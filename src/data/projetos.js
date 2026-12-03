@@ -9,6 +9,9 @@
 //   do projeto e também na página "Vídeos"
 // - apresentacao: arquivo em public/apresentacoes/ — aparece na página do projeto
 //   e também na página "Apresentações"
+// - imagem: screenshot REAL da aplicação em public/projetos/ (ex.: 'projetos/meu-app.webp',
+//   de preferência 16:10). Sem imagem, o card mostra uma capa neutra com o nome.
+// - destaque: true para aparecer na vitrine da página inicial (até 3)
 export const projetos = [
   {
     id: 'portfolio',
@@ -25,6 +28,8 @@ O site tem tema claro e escuro, layout responsivo e recursos de acessibilidade, 
     codigo: 'https://github.com/danieltvrs-dev/portifolio-dandev',
     video: '', // coloque aqui o vídeo da Ação 3 quando gravar
     apresentacao: '',
+    imagem: 'projetos/portfolio.webp', // screenshot real da página inicial
+    destaque: true,
   },
 
   // ---- EXEMPLOS: substitua pelos seus projetos reais ----
@@ -40,6 +45,8 @@ Descreva as principais funcionalidades, os desafios que você enfrentou e o que 
     codigo: 'https://github.com/',
     video: 'GBfnNzMdPQk', // exemplo: vídeo do material de apoio da disciplina
     apresentacao: '',
+    imagem: '',
+    destaque: false,
   },
   {
     id: 'landing-page',
@@ -53,6 +60,8 @@ Descreva as principais funcionalidades, os desafios que você enfrentou e o que 
     codigo: 'https://github.com/',
     video: '',
     apresentacao: '',
+    imagem: '',
+    destaque: false,
   },
   {
     id: 'consulta-cep',
@@ -66,5 +75,15 @@ Descreva as principais funcionalidades, os desafios que você enfrentou e o que 
     codigo: 'https://github.com/',
     video: '',
     apresentacao: '',
+    imagem: '',
+    destaque: false,
   },
 ]
+
+// Projetos da vitrine da página inicial: primeiro os marcados como destaque,
+// completando com os demais (na ordem da lista) até o limite.
+export function projetosEmDestaque(limite = 3) {
+  const destaques = projetos.filter((p) => p.destaque)
+  const demais = projetos.filter((p) => !p.destaque)
+  return [...destaques, ...demais].slice(0, limite)
+}

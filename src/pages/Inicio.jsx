@@ -1,8 +1,6 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { perfil } from '../data/perfil.js'
-import { projetos } from '../data/projetos.js'
-import { listarVideos, listarApresentacoes } from '../data/midias.js'
 import { useTitulo } from '../hooks/useTitulo.js'
 import { useScrollSpy } from '../hooks/useScrollSpy.js'
 import { usePrefereMenosMovimento } from '../hooks/usePrefereMenosMovimento.js'
@@ -12,33 +10,8 @@ import Hero from '../components/home/Hero.jsx'
 import SecaoSobre from '../components/home/SecaoSobre.jsx'
 import SecaoHabilidades from '../components/home/SecaoHabilidades.jsx'
 import SecaoContato from '../components/home/SecaoContato.jsx'
-import CabecalhoSecao from '../components/home/CabecalhoSecao.jsx'
-import Revelar from '../components/home/Revelar.jsx'
+import VitrineProjetos from '../components/home/vitrine/VitrineProjetos.jsx'
 import '../styles/home.css'
-
-const secoes = [
-  {
-    para: '/projetos',
-    icone: '⌘',
-    titulo: 'Projetos',
-    texto: 'Aplicações que desenvolvi, com link para testar e para o código.',
-    total: projetos.length,
-  },
-  {
-    para: '/videos',
-    icone: '▶',
-    titulo: 'Vídeos',
-    texto: 'Demonstrações em vídeo dos meus projetos funcionando.',
-    total: listarVideos().length,
-  },
-  {
-    para: '/apresentacoes',
-    icone: '▤',
-    titulo: 'Apresentações',
-    texto: 'Slides em PPT de trabalhos e apresentações que fiz.',
-    total: listarApresentacoes().length,
-  },
-]
 
 // Seções acompanhadas pelo menu (scroll-spy)
 const IDS_SECOES = ['inicio', 'sobre', 'habilidades', 'contato']
@@ -79,27 +52,7 @@ export default function Inicio() {
 
       <SecaoHabilidades habilidades={perfil.habilidades} />
 
-      <section id="explorar" className="secao" aria-labelledby="secoes-titulo">
-        <Revelar>
-          <CabecalhoSecao id="secoes-titulo" rotulo="03 · Explorar" titulo="O que você encontra aqui" />
-        </Revelar>
-        <ul className="grade grade--3">
-          {secoes.map((s, i) => (
-            <Revelar as="li" key={s.para} atraso={i * 90}>
-              <Link to={s.para} className="card card--link">
-                <span className="card__icone" aria-hidden="true">
-                  {s.icone}
-                </span>
-                <h3 className="card__titulo">{s.titulo}</h3>
-                <p className="texto-suave">{s.texto}</p>
-                <span className="card__rodape">
-                  {s.total} {s.total === 1 ? 'item' : 'itens'} <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            </Revelar>
-          ))}
-        </ul>
-      </section>
+      <VitrineProjetos />
 
       <SecaoContato contatos={perfil.contatos} />
     </>

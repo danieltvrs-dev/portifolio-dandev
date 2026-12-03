@@ -1,0 +1,221 @@
+/* =========================================================
+   Vitrine de projetos (Home)
+   ========================================================= */
+
+.vitrine__grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Entrada escalonada, reversível (some ao sair da tela e volta ao entrar) */
+.vitrine__item {
+  display: flex;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+.vitrine[data-visivel='true'] .vitrine__item {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Card ---------- */
+.vitrine-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.vitrine-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(var(--primaria-rgb) / 0.6);
+  box-shadow:
+    var(--sombra-forte),
+    0 0 0 1px rgb(var(--primaria-rgb) / 0.25);
+}
+
+/* Imagem com proporção fixa (16:10) e zoom discreto no hover */
+.vitrine-card__imagem {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo-2);
+  text-decoration: none;
+}
+
+.vitrine-card__imagem img,
+.vitrine-card__capa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease);
+}
+
+.vitrine-card__imagem img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.vitrine-card:hover .vitrine-card__imagem img,
+.vitrine-card:hover .vitrine-card__capa {
+  transform: scale(1.05);
+}
+
+/* Capa neutra para projeto ainda sem screenshot (não simula telas) */
+.vitrine-card__capa {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(70% 70% at 30% 20%, rgb(var(--primaria-rgb) / 0.16), transparent 70%),
+    repeating-linear-gradient(135deg, rgb(var(--primaria-rgb) / 0.05) 0 1px, transparent 1px 14px),
+    var(--fundo-2);
+}
+
+.vitrine-card__capa-nome {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+
+.vitrine-card__capa-aviso {
+  font-family: var(--fonte-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.vitrine-card__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.4rem;
+}
+
+.vitrine-card__titulo {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.vitrine-card__titulo a {
+  color: var(--texto);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.vitrine-card__titulo a:hover {
+  color: var(--primaria);
+}
+
+.vitrine-card__descricao {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.vitrine-card__tecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tec--mais {
+  font-family: var(--fonte-mono);
+  color: var(--texto-suave);
+}
+
+.vitrine-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.vitrine-card__links .botao {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+/* Botão "Ver todos os projetos" */
+.vitrine__todos {
+  margin: 2.5rem 0 0;
+  text-align: center;
+}
+
+/* ---------- Responsivo ---------- */
+/* Tablet: o primeiro projeto ocupa a linha inteira, os outros dois lado a lado */
+@media (max-width: 1024px) {
+  .vitrine__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .vitrine__item:first-child {
+    grid-column: 1 / -1;
+  }
+  .vitrine__item:first-child .vitrine-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .vitrine__item:first-child .vitrine-card__imagem {
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--borda);
+  }
+}
+
+/* Celular: uma coluna */
+@media (max-width: 640px) {
+  .vitrine__grade {
+    grid-template-columns: 1fr;
+  }
+  .vitrine__item:first-child .vitrine-card {
+    display: flex;
+  }
+  .vitrine__item:first-child .vitrine-card__imagem {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--borda);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vitrine-card__imagem img,
+  .vitrine-card__capa {
+    transition: none;
+  }
+}

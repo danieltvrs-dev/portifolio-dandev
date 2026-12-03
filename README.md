@@ -20,6 +20,8 @@ npm run build    # gera a versão final na pasta dist/
 npm run preview  # testa a versão final
 ```
 
+Para abrir o site sem a tela de entrada (útil para gravar o vídeo ou tirar screenshots), use `?intro=0` no endereço, por exemplo `http://localhost:5173/?intro=0#/projetos`.
+
 ## Como editar o conteúdo
 
 Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
@@ -27,7 +29,7 @@ Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
 | Arquivo | O que tem |
 |---|---|
 | `perfil.js` | nome, cargo, resumo, habilidades e contatos |
-| `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com vídeo, detalhes, tecnologias, links e apresentação |
+| `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com vídeo, detalhes, tecnologias, links e apresentação. `imagem` (screenshot real em `public/projetos/`) e `destaque: true` controlam a vitrine "Meus projetos" da página inicial (até 3) |
 | `videos.js` | vídeos avulsos. Vídeo de projeto vai no campo `video` do projeto e aparece sozinho na página Vídeos |
 | `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
 
