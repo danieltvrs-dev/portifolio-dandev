@@ -36,6 +36,10 @@ export default function CardVitrine({ projeto, indice }) {
         </Link>
 
         <div className="vitrine-card__corpo">
+          <p className="vitrine-card__numero" aria-hidden="true">
+            {String(indice + 1).padStart(2, '0')}
+            <span className="vitrine-card__traco" />
+          </p>
           <h3 className="vitrine-card__titulo">
             <Link to={`/projetos/${projeto.id}`}>{projeto.titulo}</Link>
           </h3>
@@ -54,7 +58,8 @@ export default function CardVitrine({ projeto, indice }) {
               <Icone nome="seta" tamanho={16} />
             </Link>
             {projeto.codigo && (
-              <LinkExterno href={projeto.codigo} className="botao">
+              <LinkExterno href={projeto.codigo} className="botao botao--github">
+                <Icone nome="GitHub" tamanho={16} />
                 GitHub
               </LinkExterno>
             )}
