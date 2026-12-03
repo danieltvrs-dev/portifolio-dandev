@@ -49,7 +49,11 @@ export default function SecaoContato() {
 
           <ul className="canais">
             {canais.map((c, i) => (
-              <li key={c.tipo} className="canal contato__anim" style={{ '--ordem': 4 + i }}>
+              <li
+                key={c.tipo}
+                className={`canal contato__anim${c.tipo === 'E-mail' ? ' canal--copiavel' : ''}`}
+                style={{ '--ordem': 4 + i }}
+              >
                 <a
                   className="canal__link"
                   href={c.url}

@@ -51,6 +51,12 @@
 
 .canal {
   position: relative;
+  min-width: 0; /* endereços longos não alargam a coluna */
+}
+
+.contato__texto,
+.contato__formulario {
+  min-width: 0;
 }
 
 .canal__link {
@@ -99,6 +105,11 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* Card do e-mail: reserva espaço para o botão "Copiar" (o endereço termina em … se faltar) */
+.canal--copiavel .canal__textos {
+  padding-right: 4.6rem;
 }
 
 .canal__tipo {
@@ -311,7 +322,7 @@ textarea.campo__entrada {
 /* ---------- Responsivo ---------- */
 @media (max-width: 880px) {
   .contato__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

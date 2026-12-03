@@ -37,7 +37,7 @@ export const perfil = {
   // Canais de contato (seção Contato, rodapé e crachá).
   // Deixe '' o que não quiser mostrar: canal vazio não aparece.
   // - email: também é o destino do formulário de contato (abre o app de e-mail do visitante)
-  email: '',
+  email: 'campostavaresdaniel@gmail.com',
   github: 'https://github.com/danieltvrs-dev',
-  linkedin: '', // ex.: 'https://www.linkedin.com/in/seu-perfil'
+  linkedin: 'https://www.linkedin.com/in/danieltvrs',
 }
