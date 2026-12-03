@@ -32,6 +32,7 @@ Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
 | `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com vídeo, detalhes, tecnologias, links e apresentação. `imagem` (screenshot real em `public/projetos/`) e `destaque: true` controlam a vitrine "Meus projetos" da página inicial (até 3) |
 | `videos.js` | vídeos avulsos. Vídeo de projeto vai no campo `video` do projeto e aparece sozinho na página Vídeos |
 | `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
+| `experiencias.js` | trajetória profissional (linha do tempo no fim da seção Sobre mim). Logotipos oficiais em `public/experiencia/` |
 
 ## Crachá da Home
 

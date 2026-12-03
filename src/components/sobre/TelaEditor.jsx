@@ -38,6 +38,7 @@ export default function TelaEditor({ linhas, terminal, nome, children }) {
             <span className="tela__prompt">$ node sobre-mim.js</span>
             <span className="tela__saida">Hello, World!</span>
             <span className="tela__saida">Eu sou {nome}.</span>
+            <span className="tela__saida">Olá, descubra mais sobre mim!</span>
           </div>
         </div>
 

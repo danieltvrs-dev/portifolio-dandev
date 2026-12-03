@@ -1,0 +1,3 @@
+Coloque aqui os logotipos OFICIAIS (SVG ou PNG transparente) das instituições
+da trajetória profissional e informe o caminho em src/data/experiencias.js,
+por exemplo: arquivo: 'experiencia/sala-do-empreendedor.png'

@@ -20,6 +20,7 @@ const dev = {
 function apresentar(pessoa) {
   console.log("Hello, World!")
   console.log(\`Eu sou \${pessoa.nome}.\`)
+  console.log("Olá, descubra mais sobre mim!")
 }
 
 apresentar(dev)`
