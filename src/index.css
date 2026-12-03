@@ -488,18 +488,84 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-block: 1.5rem;
+  gap: 1.25rem;
+  padding-block: 2rem 1.5rem;
 }
 
-.rodape__interno p {
+.rodape__marca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rodape__nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texto);
+  font-weight: 750;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.rodape__nome .logo__marca {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.72rem;
+}
+
+.rodape__area {
   margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .rodape__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 0.6rem;
+}
+
+.rodape__rede {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--ease);
+}
+
+.rodape__rede:hover {
+  border-color: var(--primaria);
+  color: var(--primaria);
+  transform: translateY(-2px);
+}
+
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1.1rem 1.6rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.82rem;
+}
+
+.rodape__base p {
+  margin: 0;
+}
+
+.rodape__assinatura {
+  font-style: italic;
 }
 
 /* ===== Botões ===== */

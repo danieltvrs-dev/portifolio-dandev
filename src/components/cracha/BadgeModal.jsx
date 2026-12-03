@@ -134,14 +134,18 @@ export default function BadgeModal({ pessoa, monograma, origem, reduzir, onFecha
           <p className="cracha-modal__resumo">{pessoa.resumo}</p>
 
           <div className="cracha-modal__acoes">
-            <a className="cracha-modal__botao" href={pessoa.github} target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
-            <a className="cracha-modal__botao" href={pessoa.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
+            {pessoa.github && (
+              <a className="cracha-modal__botao" href={pessoa.github} target="_blank" rel="noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            )}
+            {pessoa.linkedin && (
+              <a className="cracha-modal__botao" href={pessoa.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            )}
             {pessoa.curriculo ? (
               <a
                 className="cracha-modal__botao cracha-modal__botao--destaque"

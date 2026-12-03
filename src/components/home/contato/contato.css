@@ -1,0 +1,333 @@
+/* =========================================================
+   Seção Contato — "Vamos conversar?"
+   ========================================================= */
+
+.contato__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* ---------- Entrada ao rolar (reversível, escalonada por --ordem) ---------- */
+.contato__anim {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  transition-delay: calc(var(--ordem, 0) * 90ms);
+}
+
+.contato[data-visivel='true'] .contato__anim {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Texto ---------- */
+.contato__texto .secao__titulo {
+  margin-top: 0.6rem;
+}
+
+.contato__destaque {
+  margin: 1rem 0 0.6rem;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 650;
+  color: var(--primaria);
+}
+
+.contato__apoio {
+  max-width: 32em;
+  margin: 0 0 2rem;
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+/* ---------- Canais ---------- */
+.canais {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.canal {
+  position: relative;
+}
+
+.canal__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.canal__link:hover,
+.canal__link:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgb(var(--primaria-rgb) / 0.6);
+  box-shadow:
+    var(--sombra-forte),
+    0 0 0 1px rgb(var(--primaria-rgb) / 0.18);
+}
+
+.canal__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--primaria-suave);
+  color: var(--primaria);
+  transition: transform 0.35s var(--ease);
+}
+
+.canal__link:hover .canal__icone {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.canal__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.canal__tipo {
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.canal__valor {
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.canal__seta {
+  display: grid;
+  margin-left: auto;
+  color: var(--texto-suave);
+  transition:
+    transform 0.3s var(--ease),
+    color 0.3s;
+}
+
+.canal__link:hover .canal__seta {
+  transform: translateX(4px);
+  color: var(--primaria);
+}
+
+/* Botão "Copiar" do e-mail, dentro do card */
+.canal__copiar {
+  position: absolute;
+  top: 50%;
+  right: 3.2rem;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.canal__copiar:hover {
+  border-color: var(--primaria);
+  color: var(--primaria);
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.formulario__titulo {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.formulario__aviso {
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(var(--primaria-rgb) / 0.35);
+  border-radius: 12px;
+  background: rgb(var(--primaria-rgb) / 0.07);
+  color: var(--texto);
+  font-size: 0.9rem;
+}
+
+.formulario__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.formulario__campos:disabled {
+  opacity: 0.55;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Assunto, mensagem e rodapé ocupam a largura toda */
+.campo:nth-of-type(3),
+.campo--largo,
+.formulario__rodape {
+  grid-column: 1 / -1;
+}
+
+.campo__rotulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.campo__entrada {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--borda-forte);
+  border-radius: 12px;
+  background: var(--fundo-3);
+  color: var(--texto);
+  font: inherit;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+
+textarea.campo__entrada {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.campo__entrada:hover {
+  border-color: rgb(var(--primaria-rgb) / 0.5);
+}
+
+/* Destaque verde discreto ao interagir */
+.campo__entrada:focus {
+  outline: none;
+  border-color: var(--primaria);
+  background: var(--superficie);
+  box-shadow: 0 0 0 4px rgb(var(--primaria-rgb) / 0.15);
+}
+
+.campo--erro .campo__entrada {
+  border-color: #dc2626;
+}
+
+.campo--erro .campo__entrada:focus {
+  box-shadow: 0 0 0 4px rgb(220 38 38 / 0.15);
+}
+
+.campo__erro {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+:root[data-tema='escuro'] .campo__erro,
+:root[data-tema='escuro'] .campo--erro .campo__entrada {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+:root[data-tema='escuro'] .campo--erro .campo__entrada {
+  color: var(--texto);
+}
+
+.formulario__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.formulario__nota {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.formulario__carregando {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.formulario__status:empty {
+  display: none;
+}
+
+.formulario__retorno {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgb(var(--primaria-rgb) / 0.35);
+  border-radius: 12px;
+  background: rgb(var(--primaria-rgb) / 0.07);
+  font-size: 0.9rem;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 880px) {
+  .contato__grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .formulario__campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato__anim {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .formulario__carregando {
+    animation: none;
+  }
+}

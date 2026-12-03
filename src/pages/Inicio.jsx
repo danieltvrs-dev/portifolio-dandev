@@ -54,7 +54,7 @@ export default function Inicio() {
 
       <VitrineProjetos />
 
-      <SecaoContato contatos={perfil.contatos} />
+      <SecaoContato />
     </>
   )
 }

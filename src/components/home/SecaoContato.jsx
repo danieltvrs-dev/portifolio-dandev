@@ -1,54 +1,86 @@
-import CabecalhoSecao from './CabecalhoSecao.jsx'
-import Revelar from './Revelar.jsx'
+import { useRef, useState } from 'react'
+import { canaisDeContato } from '../../data/contatos.js'
+import { perfil } from '../../data/perfil.js'
+import { useNaTela } from '../../hooks/useNaTela.js'
 import Icone from './Icones.jsx'
+import FormularioContato from './contato/FormularioContato.jsx'
+import './contato/contato.css'
 
-// Texto curto exibido em cada contato, tirado do próprio link
-function identificacao(contato) {
-  const { url } = contato
-  if (url.startsWith('mailto:')) return url.replace('mailto:', '')
-  try {
-    const caminho = new URL(url).pathname.replace(/^\/|\/$/g, '')
-    return caminho ? caminho.split('/').pop() : new URL(url).hostname.replace('www.', '')
-  } catch {
-    return url
+// Seção final: convite ao contato, canais reais (de perfil.js) e formulário.
+export default function SecaoContato() {
+  const ref = useRef(null)
+  const naTela = useNaTela(ref, { limite: 0.08 })
+  const canais = canaisDeContato()
+  const [copiado, setCopiado] = useState(false)
+
+  async function copiarEmail() {
+    try {
+      await navigator.clipboard.writeText(perfil.email)
+      setCopiado(true)
+      setTimeout(() => setCopiado(false), 2000)
+    } catch {
+      /* sem permissão de área de transferência: o link continua funcionando */
+    }
   }
-}
 
-export default function SecaoContato({ contatos }) {
   return (
-    <section id="contato" className="secao secao--faixa" aria-labelledby="contato-titulo">
-      <Revelar>
-        <CabecalhoSecao id="contato-titulo" rotulo="04 · Contato" titulo="Vamos conversar?">
-          Escolha o canal que preferir.
-        </CabecalhoSecao>
-      </Revelar>
+    <section
+      ref={ref}
+      id="contato"
+      className="secao secao--faixa contato"
+      data-visivel={naTela}
+      aria-labelledby="contato-titulo"
+    >
+      <div className="contato__grade">
+        <div className="contato__texto">
+          <p className="secao__rotulo contato__anim" style={{ '--ordem': 0 }}>
+            04 · Contato
+          </p>
+          <h2 id="contato-titulo" className="secao__titulo contato__anim" style={{ '--ordem': 1 }}>
+            Vamos conversar?
+          </h2>
+          <p className="contato__destaque contato__anim" style={{ '--ordem': 2 }}>
+            Estou aberto a novas oportunidades.
+          </p>
+          <p className="contato__apoio contato__anim" style={{ '--ordem': 3 }}>
+            Tem um projeto em mente, uma oportunidade de estágio ou simplesmente quer trocar uma ideia
+            sobre tecnologia? Entre em contato!
+          </p>
 
-      <ul className="contatos">
-        {contatos.map((c, i) => {
-          const externo = !c.url.startsWith('mailto:')
-          return (
-            <Revelar as="li" key={c.rotulo} atraso={i * 80}>
-              <a
-                className="contato"
-                href={c.url}
-                {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
-              >
-                <span className="contato__icone">
-                  <Icone nome={c.rotulo} />
-                </span>
-                <span className="contato__textos">
-                  <span className="contato__rotulo">{c.rotulo}</span>
-                  <span className="contato__valor">{identificacao(c)}</span>
-                </span>
-                <span className="contato__seta" aria-hidden="true">
-                  <Icone nome="seta" tamanho={18} />
-                </span>
-                {externo && <span className="sr-only"> (abre em nova aba)</span>}
-              </a>
-            </Revelar>
-          )
-        })}
-      </ul>
+          <ul className="canais">
+            {canais.map((c, i) => (
+              <li key={c.tipo} className="canal contato__anim" style={{ '--ordem': 4 + i }}>
+                <a
+                  className="canal__link"
+                  href={c.url}
+                  {...(c.externo ? { target: '_blank', rel: 'noreferrer' } : {})}
+                >
+                  <span className="canal__icone">
+                    <Icone nome={c.tipo} />
+                  </span>
+                  <span className="canal__textos">
+                    <span className="canal__tipo">{c.tipo}</span>
+                    <span className="canal__valor">{c.valor}</span>
+                  </span>
+                  <span className="canal__seta" aria-hidden="true">
+                    <Icone nome="seta" tamanho={18} />
+                  </span>
+                  {c.externo && <span className="sr-only"> (abre em nova aba)</span>}
+                </a>
+                {c.tipo === 'E-mail' && (
+                  <button type="button" className="canal__copiar" onClick={copiarEmail}>
+                    {copiado ? 'Copiado!' : 'Copiar'}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="contato__formulario contato__anim" style={{ '--ordem': 3 }}>
+          <FormularioContato destino={perfil.email} />
+        </div>
+      </div>
     </section>
   )
 }

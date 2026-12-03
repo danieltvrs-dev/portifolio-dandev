@@ -33,12 +33,11 @@ export const perfil = {
   // zoom > 1 aproxima; foco é o ponto da foto que fica no centro do recorte (x y).
   fotoEnquadramento: { zoom: 1.28, foco: '56% 22%' },
   curriculo: '',
-  github: 'https://github.com/danieltvrs-dev',
-  linkedin: 'https://www.linkedin.com/',
 
-  contatos: [
-    { rotulo: 'GitHub', url: 'https://github.com/danieltvrs-dev' },
-    { rotulo: 'LinkedIn', url: 'https://www.linkedin.com/' },
-    { rotulo: 'E-mail', url: 'mailto:seu-email@exemplo.com' },
-  ],
+  // Canais de contato (seção Contato, rodapé e crachá).
+  // Deixe '' o que não quiser mostrar: canal vazio não aparece.
+  // - email: também é o destino do formulário de contato (abre o app de e-mail do visitante)
+  email: '',
+  github: 'https://github.com/danieltvrs-dev',
+  linkedin: '', // ex.: 'https://www.linkedin.com/in/seu-perfil'
 }
