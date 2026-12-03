@@ -126,6 +126,19 @@
   color: var(--texto);
 }
 
+/* Título em duas linhas: formação atual e objetivo profissional (em destaque) */
+.hero__cargo-parte {
+  display: block;
+}
+
+.hero__cargo-parte + .hero__cargo-parte {
+  color: var(--primaria);
+}
+
+.hero__cargo-sep {
+  display: none;
+}
+
 .hero__resumo {
   max-width: 34em;
   margin: 0 0 2rem;

@@ -17,7 +17,7 @@ export const projetos = [
     id: 'portfolio',
     titulo: 'Portfólio Pessoal',
     descricao:
-      'Este site! Feito em React com React Router, layout responsivo, tema claro/escuro e foco em acessibilidade.',
+      'Site pessoal que reúne meus projetos, vídeos e apresentações, feito em React com rotas, tema claro/escuro, layout responsivo e cuidado com acessibilidade.',
     detalhes: `Portfólio desenvolvido em React para a PAS de Programação WEB Front-End, reunindo meus projetos, vídeos e apresentações.
 
 A experiência começa com uma tela de entrada em que uma pasta 3D se abre, passa por um crachá interativo com física de pêndulo e por uma cena em CSS 3D controlada pela rolagem, em que um notebook se abre e apresenta a seção "Sobre mim".

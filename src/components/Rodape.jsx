@@ -20,7 +20,7 @@ export default function Rodape() {
             </span>
             {perfil.nome}
           </Link>
-          <p className="rodape__area">{perfil.profissao}</p>
+          <p className="rodape__area">{perfil.cargo.replace(' | ', ' · ')}</p>
         </div>
 
         {links.length > 0 && (
@@ -42,7 +42,7 @@ export default function Rodape() {
         <p>
           © {ano} {perfil.nome}
         </p>
-        <p className="rodape__assinatura">Desenvolvido com dedicação e código.</p>
+        <p className="rodape__assinatura">Desenvolvido em React.</p>
       </div>
     </footer>
   )

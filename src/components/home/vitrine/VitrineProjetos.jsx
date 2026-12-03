@@ -24,7 +24,7 @@ export default function VitrineProjetos() {
     >
       <div className="vitrine__cabecalho">
         <CabecalhoSecao id="vitrine-titulo" rotulo="03 · Projetos" titulo="Meus projetos">
-          Conheça algumas das aplicações que desenvolvi e as soluções que venho construindo.
+          Aplicações que desenvolvi ao longo da minha formação em desenvolvimento de software.
         </CabecalhoSecao>
       </div>
 

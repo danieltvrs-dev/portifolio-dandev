@@ -33,8 +33,20 @@ export default function Hero({ perfil }) {
         {primeiroNome} <span className="hero__sobrenome">{sobrenomes.join(' ')}</span>
       </h1>
 
-      <p className="hero__cargo">{perfil.cargo}</p>
-      <p className="hero__resumo">{primeiraFrase(perfil.resumo)}</p>
+      <p className="hero__cargo">
+        {/* Cada parte do título quebra inteira (nunca no meio de "Engenheiro de Software") */}
+        {perfil.cargo.split(' | ').map((parte, i) => (
+          <span key={parte} className="hero__cargo-parte">
+            {i > 0 && (
+              <span className="hero__cargo-sep" aria-hidden="true">
+                |{' '}
+              </span>
+            )}
+            {parte}
+          </span>
+        ))}
+      </p>
+      <p className="hero__resumo">{perfil.chamada || primeiraFrase(perfil.resumo)}</p>
 
       <div className="acoes hero__acoes">
         <Link to="/projetos" className="botao botao--primario botao--seta">

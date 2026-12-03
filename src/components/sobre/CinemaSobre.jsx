@@ -14,7 +14,8 @@ function montarCodigo(perfil) {
 const dev = {
   nome: "${perfil.nome}",
   formacao: "${perfil.formacao}",
-  foco: "${perfil.cargo}",
+  objetivo: "${perfil.objetivo}",
+  proximoPasso: "${perfil.especializacao}",
 }
 
 function apresentar(pessoa) {

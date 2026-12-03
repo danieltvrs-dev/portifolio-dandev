@@ -23,7 +23,7 @@ export default function Projetos() {
     <>
       <CabecalhoPagina
         titulo="Projetos"
-        subtitulo="Aplicações que desenvolvi. Clique em um projeto para ver o vídeo e os detalhes."
+        subtitulo="Aplicações que desenvolvi durante a minha formação. Clique em um projeto para ver o vídeo e os detalhes."
       />
 
       <div className="filtros" role="group" aria-label="Filtrar projetos por tecnologia">

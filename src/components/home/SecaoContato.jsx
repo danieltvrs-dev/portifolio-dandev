@@ -43,8 +43,8 @@ export default function SecaoContato() {
             Estou aberto a novas oportunidades.
           </p>
           <p className="contato__apoio contato__anim" style={{ '--ordem': 3 }}>
-            Tem um projeto em mente, uma oportunidade de estágio ou simplesmente quer trocar uma ideia
-            sobre tecnologia? Entre em contato!
+            Busco oportunidades de estágio e de projetos em desenvolvimento de software. Também gosto
+            de conversar sobre engenharia de software, dados e inteligência artificial.
           </p>
 
           <ul className="canais">

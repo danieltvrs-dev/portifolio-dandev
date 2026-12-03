@@ -11,8 +11,9 @@ export default function SecaoHabilidades({ habilidades }) {
   return (
     <section id="habilidades" className="secao" aria-labelledby="habilidades-titulo">
       <Revelar>
-        <CabecalhoSecao id="habilidades-titulo" rotulo="02 · Habilidades" titulo="Tecnologias que uso">
-          As ferramentas que movem meus projetos, organizadas por stack.
+        <CabecalhoSecao id="habilidades-titulo" rotulo="02 · Habilidades" titulo="Competências técnicas">
+          Tecnologias que venho estudando e aplicando no desenvolvimento de software, organizadas por
+          área de conhecimento.
         </CabecalhoSecao>
       </Revelar>
 

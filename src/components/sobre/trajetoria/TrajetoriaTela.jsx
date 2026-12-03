@@ -19,7 +19,7 @@ export default function TrajetoriaTela({ controle }) {
           Experiência profissional
         </h3>
         <p className="trajetoria__subtitulo">
-          Cada experiência contribui para construir quem sou e o profissional que desejo me tornar.
+          Experiências que fazem parte da minha formação profissional.
         </p>
       </header>
 

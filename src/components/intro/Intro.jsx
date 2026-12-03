@@ -135,7 +135,7 @@ export default function Intro({ onRevelar, onConcluir }) {
           >
             <Pasta3D
               titulo="Portfólio"
-              rotulos={['Front-End', 'React', 'UI Design']}
+              rotulos={['Software', 'Sistemas', 'IA']}
               assinatura={`</> ${perfil.apelido}`}
               ano={ANO}
             />

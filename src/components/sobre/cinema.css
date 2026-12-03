@@ -638,6 +638,45 @@
   line-height: 1.6;
 }
 
+/* Parágrafos seguidos ficam mais próximos */
+.pagina__resumo:has(+ .pagina__resumo) {
+  margin-bottom: 0.8em;
+}
+
+/* Áreas para onde a trajetória está direcionada */
+.pagina__interesses {
+  margin: 0 0 1.4em;
+}
+
+.pagina__interesses-rotulo {
+  margin: 0 0 0.55em;
+  font-family: var(--fonte-mono);
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primaria);
+}
+
+.pagina__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina__chips li {
+  padding: 0.3em 0.75em;
+  border: 1px solid rgb(var(--primaria-rgb) / 0.3);
+  border-radius: 999px;
+  background: rgb(var(--primaria-rgb) / 0.08);
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--texto);
+}
+
 .pagina__acoes {
   display: flex;
   flex-wrap: wrap;

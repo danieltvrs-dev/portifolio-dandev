@@ -21,9 +21,9 @@ export default function TelaSobre({ perfil, ativo, controle }) {
   // Só informações que já existem no perfil
   const fatos = [
     { icone: 'formacao', rotulo: 'Formação', valor: perfil.formacao },
-    { icone: 'atuacao', rotulo: 'Atuação', valor: perfil.profissao },
-    { icone: 'area', rotulo: 'Área', valor: perfil.area },
-    { icone: 'foco', rotulo: 'Foco atual', valor: perfil.cargo },
+    { icone: 'atuacao', rotulo: 'Objetivo', valor: perfil.objetivo },
+    { icone: 'area', rotulo: 'Especialização futura', valor: perfil.especializacao },
+    { icone: 'foco', rotulo: 'Foco atual', valor: perfil.focoAtual },
   ].filter((f) => f.valor)
 
   return (
@@ -46,7 +46,21 @@ export default function TelaSobre({ perfil, ativo, controle }) {
               <h2 id="sobre-titulo" className="pagina__titulo">
                 Quem é {perfil.nome}
               </h2>
-              <p className="pagina__resumo">{perfil.resumo}</p>
+              {(perfil.sobre ?? [perfil.resumo]).map((texto) => (
+                <p key={texto} className="pagina__resumo">
+                  {texto}
+                </p>
+              ))}
+              {perfil.interesses?.length > 0 && (
+                <div className="pagina__interesses">
+                  <p className="pagina__interesses-rotulo">Minha trajetória está direcionada para</p>
+                  <ul className="pagina__chips">
+                    {perfil.interesses.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="pagina__acoes">
                 <Link to="/" state={{ secao: 'contato' }} className="botao botao--primario botao--seta">
                   Entrar em contato
