@@ -2,21 +2,22 @@
 // em transformações do notebook e na visibilidade de cada etapa.
 // Lógica pura (sem React), fácil de ajustar: mude os trechos em MARCOS.
 
-// A digitação tem o trecho mais longo: cada linha pede um bom tanto de rolagem.
+// A digitação e a rolagem interna da tela têm os trechos mais longos.
 export const MARCOS = {
-  entrada: [0, 0.2], // notebook vem de longe girando
-  abertura: [0.17, 0.34], // tampa abre
-  luz: [0.26, 0.37], // tela acende
-  zoom: [0.34, 0.46], // câmera se aproxima da tela
-  telaCheia: [0.43, 0.48], // passa para a tela nítida em 2D
-  digitacao: [0.48, 0.8], // código digitado conforme a rolagem
-  terminal: [0.81, 0.84], // saída "Hello, World!"
-  sobre: [0.87, 0.93], // a tela abre a página "Sobre mim"
+  entrada: [0, 0.14], // notebook vem de longe girando
+  abertura: [0.119, 0.238], // tampa abre
+  luz: [0.182, 0.259], // tela acende
+  zoom: [0.238, 0.322], // câmera se aproxima da tela
+  telaCheia: [0.301, 0.336], // passa para a tela nítida em 2D
+  digitacao: [0.336, 0.56], // código digitado conforme a rolagem
+  terminal: [0.567, 0.588], // saída "Hello, World!" / "Olá, descubra mais sobre mim!"
+  sobre: [0.609, 0.651], // a tela abre a página "Sobre mim"
+  rolagemInterna: [0.68, 0.97], // o conteúdo desce dentro da tela: Sobre mim -> trajetória
 }
 
-// Ponto da rolagem em que a página "Sobre mim" já está aberta e parada
-// (o link "Sobre mim" do menu leva para cá)
-export const PONTO_SOBRE = 0.96
+// Ponto da rolagem em que a página "Sobre mim" já está aberta e parada,
+// antes de a tela começar a rolar (o link "Sobre mim" do menu leva para cá)
+export const PONTO_SOBRE = 0.665
 
 const limitar = (v) => Math.min(1, Math.max(0, v))
 const trecho = (p, [a, b]) => limitar((p - a) / (b - a))
@@ -71,6 +72,7 @@ export function quadroDaCena(p, { W, H, D, vw, vh }) {
     digitado: trecho(p, MARCOS.digitacao),
     terminal: trecho(p, MARCOS.terminal),
     sobre: suave(trecho(p, MARCOS.sobre)),
+    rolagemInterna: trecho(p, MARCOS.rolagemInterna),
     telaLargura: W * escalaFinal,
     telaAltura: H * escalaFinal,
   }

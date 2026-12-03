@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Icone from '../home/Icones.jsx'
+import TrajetoriaTela from './trajetoria/TrajetoriaTela.jsx'
 
 /**
- * Página "Sobre mim" que abre DENTRO da tela do notebook, no fim da cena.
+ * Página que abre DENTRO da tela do notebook, no fim da cena.
+ * A tela funciona como uma janela: primeiro mostra o "Sobre mim" e, conforme a
+ * rolagem continua, o conteúdo desce e revela a trajetória profissional.
+ * O deslocamento é feito pela CinemaSobre, usando os elementos em `controle`.
  * É conteúdo real (lido por leitores de tela). Enquanto não está visível,
  * fica inerte: não recebe foco nem cliques.
  */
-export default function TelaSobre({ perfil, ativo }) {
+export default function TelaSobre({ perfil, ativo, controle }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -33,38 +37,45 @@ export default function TelaSobre({ perfil, ativo }) {
         <span className="pagina__url">localhost:5173/#/sobre</span>
       </div>
 
-      <div className="pagina__conteudo">
-        <div className="pagina__texto">
-          <p className="pagina__rotulo">01 · Sobre mim</p>
-          <h2 id="sobre-titulo" className="pagina__titulo">
-            Quem é {perfil.nome}
-          </h2>
-          <p className="pagina__resumo">{perfil.resumo}</p>
-          <div className="pagina__acoes">
-            <Link to="/" state={{ secao: 'contato' }} className="botao botao--primario botao--seta">
-              Entrar em contato
-              <Icone nome="seta" tamanho={16} />
-            </Link>
-            {perfil.curriculo && (
-              <a href={perfil.curriculo} target="_blank" rel="noreferrer" className="botao">
-                Ver currículo <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-            )}
-          </div>
-        </div>
+      {/* Janela da tela: o conteúdo abaixo é movido verticalmente pela rolagem */}
+      <div ref={(el) => (controle.current.janela = el)} className="pagina__janela">
+        <div ref={(el) => (controle.current.conteudo = el)} className="pagina__rolagem">
+          <div ref={(el) => (controle.current.sobre = el)} className="pagina__conteudo">
+            <div className="pagina__texto">
+              <p className="pagina__rotulo">01 · Sobre mim</p>
+              <h2 id="sobre-titulo" className="pagina__titulo">
+                Quem é {perfil.nome}
+              </h2>
+              <p className="pagina__resumo">{perfil.resumo}</p>
+              <div className="pagina__acoes">
+                <Link to="/" state={{ secao: 'contato' }} className="botao botao--primario botao--seta">
+                  Entrar em contato
+                  <Icone nome="seta" tamanho={16} />
+                </Link>
+                {perfil.curriculo && (
+                  <a href={perfil.curriculo} target="_blank" rel="noreferrer" className="botao">
+                    Ver currículo <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                )}
+              </div>
+            </div>
 
-        <ul className="pagina__fatos">
-          {fatos.map((f) => (
-            <li key={f.rotulo} className="pagina__fato">
-              <span className="pagina__fato-icone">
-                <Icone nome={f.icone} tamanho={18} />
-              </span>
-              <span className="pagina__fato-rotulo">{f.rotulo}</span>
-              <span className="pagina__fato-valor">{f.valor}</span>
-            </li>
-          ))}
-        </ul>
+            <ul className="pagina__fatos">
+              {fatos.map((f) => (
+                <li key={f.rotulo} className="pagina__fato">
+                  <span className="pagina__fato-icone">
+                    <Icone nome={f.icone} tamanho={18} />
+                  </span>
+                  <span className="pagina__fato-rotulo">{f.rotulo}</span>
+                  <span className="pagina__fato-valor">{f.valor}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <TrajetoriaTela controle={controle} />
+        </div>
       </div>
     </div>
   )

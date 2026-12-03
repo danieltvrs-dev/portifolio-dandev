@@ -24,7 +24,7 @@ function duracao(inicio, fim) {
 
 /**
  * Uma experiência na linha do tempo. lado: 'esquerda' | 'direita'.
- * O "data-ativo" é ligado/desligado pela LinhaDoTempo conforme a rolagem.
+ * O "data-ativo" é ligado/desligado pela CinemaSobre conforme a rolagem (dentro da tela).
  */
 const ItemExperiencia = forwardRef(function ItemExperiencia({ exp, lado }, ref) {
   const periodo = `${mesAno(exp.inicio)} – ${exp.fim ? mesAno(exp.fim) : 'atual'}`

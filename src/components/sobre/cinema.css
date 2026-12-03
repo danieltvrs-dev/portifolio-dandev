@@ -37,7 +37,7 @@
 
 /* Contêiner alto: a rolagem dentro dele "passa o filme" */
 .cinema {
-  --altura-cinema: 560vh;
+  --altura-cinema: 800vh;
   position: relative;
   height: var(--altura-cinema);
 }
@@ -593,15 +593,26 @@
   text-overflow: ellipsis;
 }
 
-.pagina__conteudo {
+/* Janela da tela: recorta o conteúdo (nada passa dos limites da tela) */
+.pagina__janela {
+  position: relative;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+}
+
+/* Conteúdo que desce dentro da janela conforme a rolagem (movido pela CinemaSobre) */
+.pagina__rolagem {
+  position: relative;
+  will-change: transform;
+}
+
+.pagina__conteudo {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 4cqw;
   padding: 3cqw 4.5cqw;
-  overflow-y: auto;
 }
 
 .pagina__rotulo {
@@ -738,7 +749,7 @@
     overflow-wrap: anywhere;
   }
   .cinema {
-    --altura-cinema: 510vh;
+    --altura-cinema: 730vh;
   }
 }
 
@@ -780,6 +791,15 @@
 
 .cinema--estatico .tela__editor {
   display: none;
+}
+
+/* Sem animação: a janela da tela rola normalmente */
+.cinema--estatico .pagina__janela {
+  overflow-y: auto;
+}
+
+.cinema--estatico .pagina__rolagem {
+  transform: none !important;
 }
 
 @keyframes tela-cursor {

@@ -40,6 +40,34 @@ export default function CinemaSobre({ perfil }) {
   const tampaRef = useRef(null)
   const telaRef = useRef(null)
   const telaCheiaRef = useRef(null)
+  // Elementos da página dentro da tela (registrados pela TelaSobre/TrajetoriaTela)
+  const controle = useRef({ janela: null, conteudo: null, sobre: null, linha: null, itens: [] })
+  const reduzirRef = useRef(reduzir)
+  reduzirRef.current = reduzir
+
+  // Move o conteúdo da tela (Sobre mim -> trajetória), desenha a linha e acende os marcos.
+  // fracao: 0 = topo (Sobre mim), 1 = fim da trajetória. Reversível.
+  const rolarTela = useCallback((fracao) => {
+    const c = controle.current
+    if (!c.janela || !c.conteudo || !c.sobre) return
+    const alturaJanela = c.janela.clientHeight
+    c.sobre.style.minHeight = `${alturaJanela}px` // o "Sobre mim" ocupa a tela toda no início
+    const maximo = Math.max(0, c.conteudo.offsetHeight - alturaJanela)
+    const desloc = fracao * maximo
+    c.conteudo.style.transform = `translate3d(0, ${(-desloc).toFixed(1)}px, 0)`
+
+    if (!c.linha) return
+    // Medidas de layout (offsetTop), imunes à escala aplicada à tela.
+    // "Linha de leitura": de 70% da janela até o rodapé dela no fim da rolagem,
+    // para a linha terminar completa. Relativa ao topo da linha.
+    const leitura = desloc + alturaJanela * (0.7 + 0.3 * fracao) - c.linha.offsetTop
+    const altura = c.linha.offsetHeight || 1
+    c.linha.style.setProperty('--linha', Math.min(1, Math.max(0, leitura / altura)).toFixed(4))
+    c.itens.forEach((item) => {
+      if (!item) return
+      item.dataset.ativo = String(leitura >= item.offsetTop + 28)
+    })
+  }, [])
 
   const codigo = useMemo(() => montarCodigo(perfil), [perfil])
   const tokens = useMemo(() => tokenizar(codigo, 'js'), [codigo])
@@ -86,6 +114,9 @@ export default function CinemaSobre({ perfil }) {
       telaCheia.style.width = `${q.telaLargura}px`
       telaCheia.style.height = `${altura}px`
 
+      // Depois do "Sobre mim", a tela vira uma janela que rola até a trajetória
+      if (!reduzirRef.current) rolarTela(q.rolagemInterna)
+
       const nn = Math.round(q.digitado * codigo.length)
       if (nn !== ultimo.current.n) {
         ultimo.current.n = nn
@@ -102,7 +133,7 @@ export default function CinemaSobre({ perfil }) {
         setSobreAtivo(s)
       }
     },
-    [codigo.length]
+    [codigo.length, rolarTela]
   )
 
   useProgressoScroll(rolagemRef, aplicar, !reduzir)
@@ -111,6 +142,10 @@ export default function CinemaSobre({ perfil }) {
   useEffect(() => {
     if (!reduzir) return
     aplicar(1)
+    // sem animação: trajetória toda visível, rolagem normal dentro da tela
+    const c = controle.current
+    c.linha?.style.setProperty('--linha', '1')
+    c.itens.forEach((item) => item && (item.dataset.ativo = 'true'))
     const aoRedimensionar = () => aplicar(1)
     window.addEventListener('resize', aoRedimensionar)
     return () => window.removeEventListener('resize', aoRedimensionar)
@@ -147,7 +182,7 @@ export default function CinemaSobre({ perfil }) {
           className={`cinema__tela-cheia${sobreAtivo ? ' cinema__tela-cheia--sobre' : ''}`}
         >
           <TelaEditor linhas={linhasDigitadas} terminal={terminal} nome={perfil.nome}>
-            <TelaSobre perfil={perfil} ativo={sobreAtivo || reduzir} />
+            <TelaSobre perfil={perfil} ativo={sobreAtivo || reduzir} controle={controle} />
           </TelaEditor>
         </div>
       </div>
