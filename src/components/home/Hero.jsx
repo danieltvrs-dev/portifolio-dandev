@@ -26,7 +26,7 @@ export default function Hero({ perfil }) {
 
       <p className="hero__saudacao">
         <span className="hero__prompt" aria-hidden="true">&gt;</span> Olá, eu sou
-        <span className="hero__apelido">@{perfil.apelido}</span>
+        <span className="hero__apelido">@{perfil.usuario || perfil.apelido}</span>
       </p>
 
       <h1 id="hero-titulo" className="hero__nome">

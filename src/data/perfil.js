@@ -2,6 +2,7 @@
 export const perfil = {
   nome: 'Daniel Tavares',
   apelido: 'dandev',
+  usuario: 'danieltvrs-dev', // aparece como @usuario na página inicial
   // Posicionamento: estudante de ADS construindo carreira em Engenharia de Software,
   // com especialização futura em Inteligência Artificial.
   // - cargo: título principal da Home
