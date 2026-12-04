@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { projetos } from '../data/projetos.js'
 import { useTitulo } from '../hooks/useTitulo.js'
 import VideoYoutube from '../components/VideoYoutube.jsx'
+import GaleriaProjeto from '../components/GaleriaProjeto.jsx'
 import TecnologiaTag from '../components/TecnologiaTag.jsx'
 import LinkExterno from '../components/LinkExterno.jsx'
 import Icone from '../components/home/Icones.jsx'
@@ -12,7 +13,7 @@ function extensao(caminho) {
   return caminho.split('.').pop().toUpperCase()
 }
 
-// Página de um projeto: vídeo em destaque, descrição, tecnologias e links.
+// Página de um projeto: galeria de fotos, vídeo, descrição, tecnologias e links.
 export default function ProjetoDetalhe() {
   const { id } = useParams()
   const indice = projetos.findIndex((p) => p.id === id)
@@ -63,11 +64,13 @@ export default function ProjetoDetalhe() {
         </div>
       </header>
 
+      <GaleriaProjeto fotos={projeto.galeria} titulo={projeto.titulo} />
+
       <section className="projeto__video" aria-label="Vídeo do projeto">
         {projeto.video ? (
           <VideoYoutube youtubeId={projeto.video} titulo={projeto.titulo} className="projeto__player" />
         ) : (
-          <div className="projeto__sem-video">
+          <div className={`projeto__sem-video${projeto.galeria?.length ? ' projeto__sem-video--compacto' : ''}`}>
             <span className="projeto__sem-video-icone" aria-hidden="true">
               ▶
             </span>

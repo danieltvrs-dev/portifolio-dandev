@@ -9,8 +9,9 @@
 //   do projeto e também na página "Vídeos"
 // - apresentacao: arquivo em public/apresentacoes/ — aparece na página do projeto
 //   e também na página "Apresentações"
-// - imagem: screenshot REAL da aplicação em public/projetos/ (ex.: 'projetos/meu-app.webp',
-//   de preferência 16:10). Sem imagem, o card mostra uma capa neutra com o nome.
+// - imagem: capa do card (16:10), com screenshot REAL da aplicação. As fotos de cada
+//   projeto ficam em public/projetos/<id>/. Sem imagem, o card mostra uma capa neutra.
+// - galeria: fotos da página do projeto, na ordem: { arquivo, legenda }
 // - destaque: true para aparecer na vitrine da página inicial (até 3)
 export const projetos = [
   {
@@ -30,7 +31,13 @@ Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto 
     codigo: 'https://github.com/danieltvrs-dev/curriculo-pdf',
     video: '',
     apresentacao: '',
-    imagem: '', // a aplicação abre na tela de login; coloque aqui uma captura do editor se quiser
+    imagem: 'projetos/curriculo-pdf/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/curriculo-pdf/01-dados-pessoais.png', legenda: 'Editor: dados pessoais, resumo e botão "Melhorar com IA"' },
+      { arquivo: 'projetos/curriculo-pdf/02-experiencia-formacao.png', legenda: 'Editor: experiência, formação acadêmica e habilidades' },
+      { arquivo: 'projetos/curriculo-pdf/03-projetos-idiomas.png', legenda: 'Editor: projetos, idiomas, certificações e geração do PDF' },
+      { arquivo: 'projetos/curriculo-pdf/04-login.webp', legenda: 'Tela de login' },
+    ],
     destaque: true,
   },
   {
@@ -48,7 +55,12 @@ Tem busca de cidades com autocompletar, geolocalização, histórico de pesquisa
     codigo: 'https://github.com/danieltvrs-dev/skytime',
     video: '',
     apresentacao: '',
-    imagem: 'projetos/skytime.webp',
+    imagem: 'projetos/skytime/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/skytime/capa.webp', legenda: 'Clima atual, hora local e foto do céu' },
+      { arquivo: 'projetos/skytime/02-previsao.webp', legenda: 'Previsão por hora, próximos dias, hora dourada e mapa' },
+      { arquivo: 'projetos/skytime/03-celular.webp', legenda: 'Versão para celular' },
+    ],
     destaque: true,
   },
   {
@@ -68,7 +80,11 @@ Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto 
     codigo: 'https://github.com/danieltvrs-dev/conversormoedas-api',
     video: '',
     apresentacao: '',
-    imagem: 'projetos/conversor-moedas.webp',
+    imagem: 'projetos/conversor-moedas/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/conversor-moedas/capa.webp', legenda: 'Conversão, cotação atual e gráfico de variação' },
+      { arquivo: 'projetos/conversor-moedas/02-celular.webp', legenda: 'Versão para celular' },
+    ],
     destaque: true,
   },
   {
@@ -86,7 +102,13 @@ O nome faz referência ao Cygnus X-1, o primeiro buraco negro confirmado, tema d
     codigo: 'https://github.com/danieltvrs-dev/cygnus',
     video: '',
     apresentacao: '',
-    imagem: 'projetos/cygnus.webp',
+    imagem: 'projetos/cygnus/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/cygnus/capa.webp', legenda: 'Página inicial com destaque' },
+      { arquivo: 'projetos/cygnus/02-catalogo.webp', legenda: 'Catálogo com filtros por gênero' },
+      { arquivo: 'projetos/cygnus/03-perfis.webp', legenda: 'Seleção de perfil' },
+      { arquivo: 'projetos/cygnus/04-detalhes.webp', legenda: 'Página de detalhes' },
+    ],
     destaque: false,
   },
   {
@@ -104,7 +126,13 @@ No caminho, pratiquei manipulação do DOM, fetch com async/await, delegação d
     codigo: 'https://github.com/danieltvrs-dev/ipe-e-commerce',
     video: '',
     apresentacao: '',
-    imagem: 'projetos/ipe-mercado.webp',
+    imagem: 'projetos/ipe-mercado/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/ipe-mercado/capa.webp', legenda: 'Página inicial' },
+      { arquivo: 'projetos/ipe-mercado/02-catalogo.webp', legenda: 'Catálogo com busca e categorias' },
+      { arquivo: 'projetos/ipe-mercado/03-produto.webp', legenda: 'Página do produto' },
+      { arquivo: 'projetos/ipe-mercado/04-carrinho.webp', legenda: 'Carrinho' },
+    ],
     destaque: false,
   },
   {
@@ -120,7 +148,13 @@ Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado 
     codigo: 'https://github.com/danieltvrs-dev/ntcbank',
     video: '',
     apresentacao: '',
-    imagem: 'projetos/ntc-bank.webp',
+    imagem: 'projetos/ntc-bank/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/ntc-bank/capa.webp', legenda: 'Tela de login' },
+      { arquivo: 'projetos/ntc-bank/02-dashboard.webp', legenda: 'Dashboard com saldo, gastos e transações' },
+      { arquivo: 'projetos/ntc-bank/03-cartao.webp', legenda: 'Carteira e cartão' },
+      { arquivo: 'projetos/ntc-bank/04-pagamento.webp', legenda: 'Envio de dinheiro com teclado numérico' },
+    ],
     destaque: false,
   },
   {
@@ -138,7 +172,12 @@ O site tem tema claro e escuro, layout responsivo e recursos de acessibilidade, 
     codigo: 'https://github.com/danieltvrs-dev/portifolio-dandev',
     video: '', // coloque aqui o vídeo da Ação 3 quando gravar
     apresentacao: '',
-    imagem: 'projetos/portfolio.webp', // screenshot real da página inicial
+    imagem: 'projetos/portfolio/capa.webp',
+    galeria: [
+      { arquivo: 'projetos/portfolio/capa.webp', legenda: 'Página inicial com crachá interativo' },
+      { arquivo: 'projetos/portfolio/02-sobre-mim.webp', legenda: '"Sobre mim" dentro da tela do notebook' },
+      { arquivo: 'projetos/portfolio/03-competencias.webp', legenda: 'Competências técnicas por área' },
+    ],
     destaque: false,
   },
 ]
