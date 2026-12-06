@@ -72,15 +72,25 @@ export default function ProjetoDetalhe() {
 
       <GaleriaProjeto fotos={projeto.galeria} titulo={projeto.titulo} />
 
-      {/* Vídeo só quando existe (sem player vazio); nunca inicia sozinho */}
-      {projeto.video && (
-        <section className="projeto__video" aria-labelledby="projeto-video-titulo">
-          <h2 id="projeto-video-titulo" className="projeto__subtitulo">
-            Vídeo de demonstração
-          </h2>
+      {/* Seção de vídeo em todo projeto; sem vídeo cadastrado, mostra o aviso "em breve" */}
+      <section className="projeto__video" aria-labelledby="projeto-video-titulo">
+        <h2 id="projeto-video-titulo" className="projeto__subtitulo">
+          Vídeo de demonstração
+        </h2>
+        {projeto.video ? (
           <VideoYoutube youtubeId={projeto.video} titulo={projeto.titulo} className="projeto__player" />
-        </section>
-      )}
+        ) : (
+          <div className="projeto__sem-video">
+            <span className="projeto__sem-video-icone" aria-hidden="true">
+              ▶
+            </span>
+            <p>
+              <strong>Vídeo em breve</strong>
+            </p>
+            <p>A demonstração em vídeo de {projeto.titulo} está sendo preparada.</p>
+          </div>
+        )}
+      </section>
 
       {(projeto.objetivo || projeto.funcionalidades?.length > 0) && (
         <div className="projeto__blocos">

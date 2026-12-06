@@ -7,8 +7,8 @@
 // - detalhes: texto da página do projeto (parágrafos separados por linha em branco)
 // - tecnologias: nomes iguais aos do painel de Habilidades mostram o logo oficial
 // - demo / codigo: links da aplicação publicada e do repositório ('' se não houver)
-// - video: código do YouTube (o que vem depois de "watch?v=") — aparece só na
-//   página de detalhes do projeto (sem vídeo, a área não aparece)
+// - video: código do YouTube (o que vem depois de "watch?v=") — vazio mostra "Vídeo em breve" na
+//   página de detalhes do projeto
 // - apresentacao: arquivo em public/apresentacoes/ — vira um botão de download
 //   na página de detalhes do projeto
 // - imagem: capa do card (16:10), com screenshot REAL da aplicação. As fotos de cada
