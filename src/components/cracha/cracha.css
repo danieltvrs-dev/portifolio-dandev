@@ -774,7 +774,7 @@
   transition: border-color 0.25s, background 0.25s, transform 0.25s;
 }
 
-.cracha-modal__botao:hover:not(:disabled) {
+.cracha-modal__botao:hover {
   border-color: rgb(var(--cracha-acento) / 0.7);
   background: rgb(255 255 255 / 0.07);
   transform: translateY(-1px);
@@ -788,11 +788,6 @@
 
 .cracha-modal__botao--destaque:hover {
   background: rgb(var(--cracha-acento) / 0.85);
-}
-
-.cracha-modal__botao:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .cracha-modal__fechar:focus-visible,

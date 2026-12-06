@@ -146,7 +146,7 @@ export default function BadgeModal({ pessoa, monograma, origem, reduzir, onFecha
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
             )}
-            {pessoa.curriculo ? (
+            {pessoa.curriculo && (
               <a
                 className="cracha-modal__botao cracha-modal__botao--destaque"
                 href={pessoa.curriculo}
@@ -156,10 +156,6 @@ export default function BadgeModal({ pessoa, monograma, origem, reduzir, onFecha
                 Ver currículo <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
-            ) : (
-              <button type="button" className="cracha-modal__botao" disabled>
-                Currículo em breve
-              </button>
             )}
           </div>
         </div>

@@ -103,14 +103,6 @@
   color: var(--texto);
 }
 
-.vitrine-card__capa-aviso {
-  font-family: var(--fonte-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
-
 .vitrine-card__corpo {
   display: flex;
   flex-direction: column;

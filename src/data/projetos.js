@@ -228,9 +228,9 @@ Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado 
     id: 'portfolio',
     titulo: 'Portfólio Pessoal',
     descricao:
-      'Site pessoal que reúne meus projetos, vídeos e apresentações, feito em React com rotas, tema claro/escuro, layout responsivo e cuidado com acessibilidade.',
+      'Site pessoal que reúne meus projetos, habilidades e trajetória, feito em React com rotas, tema claro/escuro, layout responsivo e cuidado com acessibilidade.',
     objetivo:
-      'Reunir meus projetos, vídeos e apresentações em um site próprio, desenvolvido para a PAS de Programação WEB Front-End aplicando conceitos de IHC.',
+      'Reunir meus projetos, habilidades e trajetória em um site próprio, aplicando conceitos de Interação Humano-Computador (IHC).',
     funcionalidades: [
       'Introdução com pasta 3D que se abre',
       'Crachá interativo com física de pêndulo',
@@ -239,7 +239,7 @@ Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado 
       'Navbar em vidro fosco e tema claro e escuro',
       'Layout responsivo, navegação por teclado e respeito à redução de movimento',
     ],
-    detalhes: `Portfólio desenvolvido em React para a PAS de Programação WEB Front-End, reunindo meus projetos, vídeos e apresentações.
+    detalhes: `Portfólio desenvolvido em React, reunindo meus projetos, habilidades e trajetória.
 
 A experiência começa com uma tela de entrada em que uma pasta 3D se abre, passa por um crachá interativo com física de pêndulo e por uma cena em CSS 3D controlada pela rolagem, em que um notebook se abre e apresenta a seção "Sobre mim" e a minha trajetória.
 
@@ -247,7 +247,7 @@ O site tem tema claro e escuro, layout responsivo e recursos de acessibilidade, 
     tecnologias: ['React', 'JavaScript', 'CSS3', 'Vite'],
     demo: '',
     codigo: 'https://github.com/danieltvrs-dev/portifolio-dandev',
-    video: '', // coloque aqui o vídeo da Ação 3 quando gravar
+    video: '',
     apresentacao: '',
     imagem: 'projetos/portfolio/capa.webp',
     galeria: [

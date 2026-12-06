@@ -30,7 +30,6 @@ export default function CardVitrine({ projeto, indice }) {
           ) : (
             <span className="vitrine-card__capa">
               <span className="vitrine-card__capa-nome">{projeto.titulo}</span>
-              <span className="vitrine-card__capa-aviso">Imagem em breve</span>
             </span>
           )}
         </Link>

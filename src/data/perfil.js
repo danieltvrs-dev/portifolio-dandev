@@ -39,7 +39,7 @@ export const perfil = {
   disponivel: true,
   textoDisponibilidade: 'Disponível para oportunidades',
 
-  // Habilidades por stack (painel de "patrocinadores" da Home).
+  // Habilidades por stack (painel da Home).
   // Liste só tecnologias que você usa de verdade; o logo vem de
   // components/home/habilidades/marcas.js pelo nome. Stack vazia não aparece.
   // Organizadas por área de conhecimento.

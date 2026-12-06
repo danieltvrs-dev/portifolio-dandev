@@ -42,14 +42,14 @@ export default function App() {
 
       <div ref={appRef} className={classeApp}>
         <IntroContext.Provider value={intro}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Inicio />} />
-            <Route path="projetos" element={<Projetos />} />
-            <Route path="projetos/:id" element={<ProjetoDetalhe />} />
-            <Route path="*" element={<NaoEncontrada />} />
-          </Route>
-        </Routes>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Inicio />} />
+              <Route path="projetos" element={<Projetos />} />
+              <Route path="projetos/:id" element={<ProjetoDetalhe />} />
+              <Route path="*" element={<NaoEncontrada />} />
+            </Route>
+          </Routes>
         </IntroContext.Provider>
       </div>
     </>
