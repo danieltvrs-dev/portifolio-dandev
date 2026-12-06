@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icone from './Icones.jsx'
+import NomeHero from './NomeHero.jsx'
 import EditorCodigo from './editor/EditorCodigo.jsx'
 
 // Primeira frase do resumo (o texto completo fica em "Sobre mim")
@@ -9,28 +10,29 @@ function primeiraFrase(texto) {
 }
 
 export default function Hero({ perfil }) {
-  const [primeiroNome, ...sobrenomes] = perfil.nome.split(' ')
-
   return (
     <section id="inicio" className="hero hero--com-cracha" aria-labelledby="hero-titulo">
       {/* Fundo: grade de pontos + editor de código digitando sozinho */}
       <div className="hero__fundo" aria-hidden="true" />
       <EditorCodigo className="hero__editor" />
 
-      {perfil.disponivel && (
-        <p className="disponivel">
-          <span className="disponivel__ponto" aria-hidden="true" />
-          {perfil.textoDisponibilidade}
-        </p>
-      )}
+      <div className="hero__topo">
+        {perfil.disponivel && (
+          <p className="disponivel">
+            <span className="disponivel__ponto" aria-hidden="true" />
+            {perfil.textoDisponibilidade}
+          </p>
+        )}
 
-      <p className="hero__saudacao">
-        <span className="hero__prompt" aria-hidden="true">&gt;</span> Olá, eu sou
-        <span className="hero__apelido">@{perfil.usuario || perfil.apelido}</span>
-      </p>
+        <p className="hero__saudacao">
+          <span className="hero__prompt" aria-hidden="true">&gt;</span> Olá, eu sou
+          <span className="hero__apelido">@{perfil.usuario || perfil.apelido}</span>
+        </p>
+      </div>
 
       <h1 id="hero-titulo" className="hero__nome">
-        {primeiroNome} <span className="hero__sobrenome">{sobrenomes.join(' ')}</span>
+        <span className="sr-only">{perfil.nome}</span>
+        <NomeHero />
       </h1>
 
       <p className="hero__cargo">
