@@ -1,4 +1,4 @@
-# dandev — Portfólio
+# TAVS — Portfólio
 
 Site de portfólio feito em **React** para a PAS da disciplina **Programação WEB Front-End** (ADS – 2º período).
 
