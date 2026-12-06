@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { perfil } from '../data/perfil.js'
 import Icone from './home/Icones.jsx'
+import LogoTavs from './LogoTavs.jsx'
 
 // Rodapé minimalista: nome, área, links reais (só os configurados) e ano automático.
 export default function Rodape() {
@@ -15,9 +16,7 @@ export default function Rodape() {
       <div className="container rodape__interno">
         <div className="rodape__marca">
           <Link to="/" state={{ secao: 'inicio' }} className="rodape__nome">
-            <span className="logo__marca" aria-hidden="true">
-              &lt;/&gt;
-            </span>
+            <LogoTavs />
             {perfil.nome}
           </Link>
           <p className="rodape__area">{perfil.cargo.replace(' | ', ' · ')}</p>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTema } from '../hooks/useTema.js'
 import { useSecaoAtiva } from '../contexts/SecaoAtivaContext.js'
+import LogoTavs from './LogoTavs.jsx'
 
 // secao: rola até a seção da Home; para: abre outra página
 const links = [
@@ -129,22 +130,8 @@ export default function Cabecalho() {
     <header className="cabecalho" data-rolado={rolado} data-menu={menuAberto}>
       <div className="container cabecalho__area">
         <div className="vidro-nav">
-          <Link to="/" state={{ secao: 'inicio' }} className="marca-nav" aria-label="dandev, ir para o início">
-            <span className="marca-nav__simbolo" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16">
-                <path
-                  d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="marca-nav__texto">
-              dan<span className="marca-nav__destaque">dev</span>
-            </span>
+          <Link to="/" state={{ secao: 'inicio' }} className="marca-nav" aria-label="TAVS, ir para o início">
+            <LogoTavs />
           </Link>
 
           <nav id="menu-principal" className="nav" aria-label="Principal">
