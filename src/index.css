@@ -965,18 +965,6 @@ main:focus {
   font-weight: 700;
 }
 
-.card--midia {
-  padding: 0;
-  overflow: hidden;
-}
-
-.card--midia .card__corpo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.25rem 1.5rem 1.5rem;
-}
-
 .video {
   aspect-ratio: 16 / 9;
   background: #000;
@@ -987,32 +975,6 @@ main:focus {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-/* Lista de apresentações */
-.lista {
-  display: grid;
-  gap: 1rem;
-}
-
-.card--linha {
-  flex-direction: row;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.card--linha .card__corpo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-@media (max-width: 640px) {
-  .card--linha {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 /* ===== Filtros ===== */

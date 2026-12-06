@@ -144,7 +144,7 @@ export default function Intro({ onRevelar, onConcluir }) {
         </div>
 
         <div className="intro__texto">
-          <p className="intro__titulo">Projetos, vídeos e apresentações</p>
+          <p className="intro__titulo">Projetos, habilidades e trajetória</p>
           <p className="intro__dica">
             <span className="intro__indicador" aria-hidden="true" />
             {toque ? 'Toque' : 'Clique'} na pasta para explorar

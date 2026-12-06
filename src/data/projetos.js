@@ -7,10 +7,10 @@
 // - detalhes: texto da página do projeto (parágrafos separados por linha em branco)
 // - tecnologias: nomes iguais aos do painel de Habilidades mostram o logo oficial
 // - demo / codigo: links da aplicação publicada e do repositório ('' se não houver)
-// - video: código do YouTube (o que vem depois de "watch?v=") — aparece na página
-//   do projeto e também na página "Vídeos"
-// - apresentacao: arquivo em public/apresentacoes/ — aparece na página do projeto
-//   e também na página "Apresentações"
+// - video: código do YouTube (o que vem depois de "watch?v=") — aparece só na
+//   página de detalhes do projeto (sem vídeo, a área não aparece)
+// - apresentacao: arquivo em public/apresentacoes/ — vira um botão de download
+//   na página de detalhes do projeto
 // - imagem: capa do card (16:10), com screenshot REAL da aplicação. As fotos de cada
 //   projeto ficam em public/projetos/<id>/. Sem imagem, o card mostra uma capa neutra.
 // - galeria: fotos da página do projeto, na ordem: { arquivo, legenda }

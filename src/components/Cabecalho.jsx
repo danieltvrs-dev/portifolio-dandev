@@ -9,8 +9,6 @@ const links = [
   { secao: 'sobre', rotulo: 'Sobre mim' },
   { secao: 'habilidades', rotulo: 'Habilidades' },
   { para: '/projetos', rotulo: 'Projetos' },
-  { para: '/videos', rotulo: 'Vídeos' },
-  { para: '/apresentacoes', rotulo: 'Apresentações' },
   { secao: 'contato', rotulo: 'Contato' },
 ]
 

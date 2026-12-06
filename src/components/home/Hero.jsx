@@ -53,8 +53,8 @@ export default function Hero({ perfil }) {
           Ver projetos
           <Icone nome="seta" tamanho={18} />
         </Link>
-        <Link to="/videos" className="botao">
-          Assistir vídeos
+        <Link to="/" state={{ secao: 'contato' }} className="botao">
+          Entrar em contato
         </Link>
       </div>
 

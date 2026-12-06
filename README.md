@@ -4,12 +4,10 @@ Site de portfólio feito em **React** para a PAS da disciplina **Programação W
 
 Ao abrir o site, aparece uma **tela de entrada com uma pasta 3D** (`src/components/intro/`). Clicar nela, tocar ou pressionar Enter abre a pasta e leva ao portfólio; Esc ou "Pular introdução" vão direto. Quem ativou "reduzir movimento" no sistema vê só uma transição suave.
 
-O site tem quatro páginas:
+O site tem duas áreas principais:
 
-- **Início**: apresentação, habilidades e atalhos para as seções
-- **Projetos**: cards com link da aplicação e do código, com filtro por tecnologia
-- **Vídeos**: vídeos do YouTube incorporados
-- **Apresentações**: arquivos PPT para baixar ou ver online
+- **Início**: apresentação, Sobre mim e trajetória, habilidades, projetos em destaque e contato
+- **Projetos**: vitrine com busca e filtro por tecnologia. Cada projeto tem página própria (`#/projetos/<id>`) com galeria, vídeo de demonstração, apresentação para baixar e links da aplicação e do código
 
 ## Como rodar
 
@@ -29,9 +27,7 @@ Todo o conteúdo fica em `src/data/`, sem precisar mexer nos componentes:
 | Arquivo | O que tem |
 |---|---|
 | `perfil.js` | nome, cargo, resumo, habilidades e contatos |
-| `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com vídeo, detalhes, tecnologias, links e apresentação. `imagem` (screenshot real em `public/projetos/`) e `destaque: true` controlam a vitrine "Meus projetos" da página inicial (até 3) |
-| `videos.js` | vídeos avulsos. Vídeo de projeto vai no campo `video` do projeto e aparece sozinho na página Vídeos |
-| `apresentacoes.js` | apresentações (coloque os arquivos em `public/apresentacoes/`) |
+| `projetos.js` | projetos: cada um tem página própria (`#/projetos/<id>`) com galeria, vídeo (`video`: código do YouTube), detalhes, tecnologias, links e apresentação (`apresentacao`: arquivo em `public/apresentacoes/`). `imagem` (screenshot real em `public/projetos/`) e `destaque: true` controlam a vitrine "Meus projetos" da página inicial (até 3) |
 | `experiencias.js` | trajetória profissional (linha do tempo no fim da seção Sobre mim). Logotipos oficiais em `public/experiencia/` |
 
 ## Crachá da Home
