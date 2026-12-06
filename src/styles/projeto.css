@@ -184,6 +184,12 @@
   margin-block: 2.5rem;
 }
 
+/* Player e aviso num tamanho confortável, sem ocupar a tela toda */
+.projeto__player,
+.projeto__sem-video {
+  max-width: 720px;
+}
+
 .projeto__player {
   overflow: hidden;
   border: 1px solid var(--borda);
