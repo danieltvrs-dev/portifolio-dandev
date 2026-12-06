@@ -13,7 +13,8 @@ function extensao(caminho) {
   return caminho.split('.').pop().toUpperCase()
 }
 
-// Página de um projeto: galeria de fotos, vídeo, descrição, tecnologias e links.
+// Página de um projeto: galeria de fotos, vídeo (se houver), objetivo, funcionalidades,
+// descrição completa, tecnologias e links da aplicação e do código.
 export default function ProjetoDetalhe() {
   const { id } = useParams()
   const indice = projetos.findIndex((p) => p.id === id)
@@ -29,11 +30,16 @@ export default function ProjetoDetalhe() {
 
   return (
     <article className="projeto" aria-labelledby="projeto-titulo">
-      <nav className="projeto__trilha" aria-label="Você está em">
-        <Link to="/projetos">Projetos</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{projeto.titulo}</span>
-      </nav>
+      <div className="projeto__barra">
+        <Link to="/projetos" className="projeto__voltar-topo">
+          <span aria-hidden="true">←</span> Voltar para projetos
+        </Link>
+        <nav className="projeto__trilha" aria-label="Você está em">
+          <Link to="/projetos">Projetos</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{projeto.titulo}</span>
+        </nav>
+      </div>
 
       <header className="projeto__topo">
         <p className="projeto__numero">Projeto {numero}</p>
@@ -54,7 +60,7 @@ export default function ProjetoDetalhe() {
               Ver aplicação
             </LinkExterno>
           )}
-          {projeto.codigo && <LinkExterno href={projeto.codigo}>Ver código</LinkExterno>}
+          {projeto.codigo && <LinkExterno href={projeto.codigo}>Código no GitHub</LinkExterno>}
           {projeto.apresentacao && (
             <a href={projeto.apresentacao} download className="botao">
               Baixar apresentação ({extensao(projeto.apresentacao)})
@@ -66,18 +72,40 @@ export default function ProjetoDetalhe() {
 
       <GaleriaProjeto fotos={projeto.galeria} titulo={projeto.titulo} />
 
-      <section className="projeto__video" aria-label="Vídeo do projeto">
-        {projeto.video ? (
+      {/* Vídeo só quando existe (sem player vazio); nunca inicia sozinho */}
+      {projeto.video && (
+        <section className="projeto__video" aria-labelledby="projeto-video-titulo">
+          <h2 id="projeto-video-titulo" className="projeto__subtitulo">
+            Vídeo de demonstração
+          </h2>
           <VideoYoutube youtubeId={projeto.video} titulo={projeto.titulo} className="projeto__player" />
-        ) : (
-          <div className={`projeto__sem-video${projeto.galeria?.length ? ' projeto__sem-video--compacto' : ''}`}>
-            <span className="projeto__sem-video-icone" aria-hidden="true">
-              ▶
-            </span>
-            <p>O vídeo deste projeto ainda não foi publicado.</p>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
+
+      {(projeto.objetivo || projeto.funcionalidades?.length > 0) && (
+        <div className="projeto__blocos">
+          {projeto.objetivo && (
+            <section className="projeto__bloco" aria-labelledby="projeto-objetivo-titulo">
+              <h2 id="projeto-objetivo-titulo" className="projeto__subtitulo">
+                Objetivo
+              </h2>
+              <p className="projeto__objetivo">{projeto.objetivo}</p>
+            </section>
+          )}
+          {projeto.funcionalidades?.length > 0 && (
+            <section className="projeto__bloco" aria-labelledby="projeto-func-titulo">
+              <h2 id="projeto-func-titulo" className="projeto__subtitulo">
+                Funcionalidades
+              </h2>
+              <ul className="projeto__funcionalidades">
+                {projeto.funcionalidades.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
 
       {paragrafos.length > 0 && (
         <section className="projeto__sobre" aria-labelledby="projeto-sobre-titulo">
@@ -112,7 +140,7 @@ export default function ProjetoDetalhe() {
           <span className="projeto__voltar-seta" aria-hidden="true">
             <Icone nome="seta" tamanho={16} />
           </span>
-          Todos os projetos
+          Voltar para todos os projetos
         </Link>
       </p>
     </article>

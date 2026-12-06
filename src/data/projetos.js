@@ -2,6 +2,8 @@
 // em #/projetos/<id>. Campos:
 // - id: endereço da página (sem espaços nem acentos)
 // - descricao: texto curto do card
+// - objetivo: o propósito do projeto (uma ou duas frases)
+// - funcionalidades: lista do que foi desenvolvido
 // - detalhes: texto da página do projeto (parágrafos separados por linha em branco)
 // - tecnologias: nomes iguais aos do painel de Habilidades mostram o logo oficial
 // - demo / codigo: links da aplicação publicada e do repositório ('' se não houver)
@@ -19,6 +21,17 @@ export const projetos = [
     titulo: 'Gerador de Currículo em PDF',
     descricao:
       'Aplicação fullstack para montar currículos e baixar em PDF compatível com sistemas ATS, com contas de usuário, três modelos visuais e melhoria de textos com IA.',
+    objetivo:
+      'Facilitar a criação de currículos profissionais compatíveis com os sistemas de triagem automática (ATS) e, como projeto de estudo, praticar o desenvolvimento fullstack entendendo cada decisão técnica.',
+    funcionalidades: [
+      'Cadastro e login com JWT e refresh token em cookie httpOnly',
+      'Currículos salvos por usuário, com criação, edição e exclusão',
+      'Editor com dados pessoais, resumo, experiência, formação, habilidades, projetos, idiomas e certificações',
+      'Geração de PDF compatível com sistemas ATS',
+      'Três modelos visuais: Clássico, Moderno e Compacto',
+      'Melhoria de textos com IA (Google Gemini), com comparação antes e depois',
+      'Rascunho salvo automaticamente no navegador',
+    ],
     detalhes: `Aplicação fullstack em que cada pessoa cria sua conta, monta currículos a partir de um formulário e os baixa em PDF otimizado para sistemas ATS (Applicant Tracking Systems). Os currículos ficam salvos e podem ser gerados em três modelos visuais: Clássico, Moderno e Compacto.
 
 O botão "Melhorar com IA" usa o Google Gemini para sugerir uma nova versão do resumo profissional e das descrições de experiências e projetos, mostrando o antes e o depois para a pessoa decidir se aceita.
@@ -45,6 +58,17 @@ Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto 
     titulo: 'Skytime',
     descricao:
       'Dashboard de clima para qualquer cidade do mundo, com previsão horária e diária, mapa interativo, hora local e recomendações do dia.',
+    objetivo:
+      'Reunir em uma única tela, legível do computador ao celular, as informações de clima de qualquer cidade, com uma camada própria de recomendações sobre os dados da Open-Meteo.',
+    funcionalidades: [
+      'Clima atual com sensação térmica, umidade e vento',
+      'Previsão para as próximas 24 horas e para os próximos dias',
+      'Mapa interativo e gráfico de chance de chuva',
+      'Hora local, hora dourada e hora azul',
+      'Sugestões do que levar e contagem para o próximo evento climático',
+      'Busca com autocompletar, geolocalização e histórico salvo em PostgreSQL',
+      'Links compartilháveis por cidade, tema claro e escuro e troca de unidades',
+    ],
     detalhes: `Dashboard de clima pensado para ser lido com facilidade em qualquer tela. Mostra o clima atual, a previsão das próximas 24 horas e dos próximos dias, a chance de chuva, um mapa interativo e a hora local da cidade.
 
 Sobre os dados da Open-Meteo, o projeto acrescenta uma camada própria: resumo do dia em uma frase, sugestões do que levar, contagem regressiva para o próximo evento climático e os horários da hora dourada e da hora azul, calculados a partir do nascer e do pôr do sol.
@@ -68,6 +92,17 @@ Tem busca de cidades com autocompletar, geolocalização, histórico de pesquisa
     titulo: 'Conversor de Moedas',
     descricao:
       'Conversor fullstack em tempo real entre 10 moedas, incluindo Bitcoin, com histórico salvo em banco de dados e gráfico de variação da cotação.',
+    objetivo:
+      'Estudar o desenvolvimento fullstack construindo um projeto do zero, da arquitetura ao deploy: API própria, banco de dados e front-end.',
+    funcionalidades: [
+      'Conversão em tempo real entre 10 moedas, incluindo Bitcoin',
+      'Cotação atual em destaque, com mini gráfico de tendência',
+      'Selo de alta ou baixa da cotação no período',
+      'Inversão das moedas com um clique',
+      'Histórico de conversões salvo no PostgreSQL',
+      'Gráfico de variação de 7, 15 ou 30 dias',
+      'Layout responsivo com tema escuro',
+    ],
     detalhes: `Projeto de estudo de desenvolvimento fullstack construído do zero, da arquitetura ao deploy: API em FastAPI, banco PostgreSQL e front-end em React.
 
 Converte valores em tempo real entre 10 moedas, como Real, Dólar, Euro, Libra, Iene e Bitcoin, com as cotações da AwesomeAPI. Mostra a cotação atual em destaque, indica a alta ou a baixa no período e traz um gráfico de variação de 7, 15 ou 30 dias.
@@ -92,6 +127,17 @@ Observação: o servidor roda em plano gratuito e pode levar cerca de um minuto 
     titulo: 'Cygnus',
     descricao:
       'Simulador de plataforma de streaming feito com HTML, CSS e JavaScript puros, com dados reais de filmes e séries da API do TMDB.',
+    objetivo:
+      'Reproduzir a experiência visual e de navegação de uma plataforma de streaming usando apenas HTML, CSS e JavaScript, sem frameworks, com dados reais da API do TMDB.',
+    funcionalidades: [
+      'Login e cadastro com validação',
+      'Seleção de perfil com avatares e modo infantil',
+      'Destaque com avanço automático',
+      'Carrosséis por gênero e Top 10 de filmes e séries',
+      'Busca em tempo real com histórico',
+      'Catálogo, página de detalhes e minha lista',
+      'Tela de abertura animada em CSS',
+    ],
     detalhes: `Interface de plataforma de streaming construída do zero com HTML, CSS e JavaScript puros, sem frameworks nem bibliotecas, com dados reais de filmes e séries vindos da API do TMDB.
 
 Inclui telas de login e cadastro com validação, seleção de perfil com avatares, modo infantil, destaque com avanço automático, carrosséis por gênero, Top 10, busca em tempo real, catálogo, detalhes e minha lista.
@@ -116,6 +162,16 @@ O nome faz referência ao Cygnus X-1, o primeiro buraco negro confirmado, tema d
     titulo: 'IpêMercado',
     descricao:
       'Simulação de marketplace com catálogo, carrinho, cupons, frete, login e checkout em etapas, feita em HTML, CSS e JavaScript puros.',
+    objetivo:
+      'Implementar os fluxos completos de um e-commerce, do catálogo ao pedido confirmado, sem framework e sem etapa de build, para consolidar os fundamentos de JavaScript e das APIs do navegador.',
+    funcionalidades: [
+      'Catálogo com busca, filtros e categorias, com produtos da API DummyJSON',
+      'Página de produto, favoritos e carrinho',
+      'Cupons de desconto e cálculo de frete',
+      'Login que retoma a ação pendente depois de entrar',
+      'Checkout em etapas, pedido confirmado e histórico de compras',
+      'Dados salvos no navegador com localStorage e sessionStorage',
+    ],
     detalhes: `Simulação de um marketplace brasileiro com identidade visual própria, inspirada na cor do ipê-amarelo. São 10 páginas construídas sem framework e sem etapa de build.
 
 O foco foi implementar os fluxos completos de um e-commerce: catálogo com busca e filtros, favoritos, carrinho, cupons, cálculo de frete, autenticação, checkout em etapas, pedido confirmado e histórico de compras. Os produtos vêm da API DummyJSON.
@@ -140,6 +196,17 @@ No caminho, pratiquei manipulação do DOM, fetch com async/await, delegação d
     titulo: 'NTC Bank',
     descricao:
       'Interface de banco digital com login, cadastro em etapas, dashboard, extrato, cartão, pagamento e perfil, em HTML, CSS e JavaScript.',
+    objetivo:
+      'Construir a interface completa de um banco digital moderno, com navegação entre todas as telas, usando HTML, CSS e JavaScript.',
+    funcionalidades: [
+      'Login com cartão em glassmorphism animado',
+      'Cadastro em três etapas com validação e máscaras',
+      'Dashboard com saldo, ações rápidas, gráfico semanal e transações',
+      'Extrato com resumo de receitas e despesas',
+      'Cartão, cashback e pagamento com teclado numérico',
+      'Confirmação de pagamento com tela de sucesso',
+      'Tema claro e escuro salvo e opção de ocultar o saldo',
+    ],
     detalhes: `Interface completa de um banco digital, com sete telas navegáveis: login, cadastro em três etapas com validação e máscaras, dashboard com saldo e gráfico semanal, extrato com resumo de receitas e despesas, cartão, pagamento e perfil.
 
 Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado numérico funcional na tela de pagamento e confirmação com tela de sucesso. O visual usa glassmorphism, variáveis CSS e animações.`,
@@ -162,6 +229,16 @@ Tem tema claro e escuro salvo no navegador, opção de ocultar o saldo, teclado 
     titulo: 'Portfólio Pessoal',
     descricao:
       'Site pessoal que reúne meus projetos, vídeos e apresentações, feito em React com rotas, tema claro/escuro, layout responsivo e cuidado com acessibilidade.',
+    objetivo:
+      'Reunir meus projetos, vídeos e apresentações em um site próprio, desenvolvido para a PAS de Programação WEB Front-End aplicando conceitos de IHC.',
+    funcionalidades: [
+      'Introdução com pasta 3D que se abre',
+      'Crachá interativo com física de pêndulo',
+      'Cena em CSS 3D controlada pela rolagem, com Sobre mim e trajetória dentro do notebook',
+      'Páginas de projeto com galeria de fotos e vídeo',
+      'Navbar em vidro fosco e tema claro e escuro',
+      'Layout responsivo, navegação por teclado e respeito à redução de movimento',
+    ],
     detalhes: `Portfólio desenvolvido em React para a PAS de Programação WEB Front-End, reunindo meus projetos, vídeos e apresentações.
 
 A experiência começa com uma tela de entrada em que uma pasta 3D se abre, passa por um crachá interativo com física de pêndulo e por uma cena em CSS 3D controlada pela rolagem, em que um notebook se abre e apresenta a seção "Sobre mim" e a minha trajetória.
