@@ -2,6 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import App from './App.jsx'
+// Archivo (largura variável): usada no nome da página inicial
+import '@fontsource-variable/archivo/wdth.css'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

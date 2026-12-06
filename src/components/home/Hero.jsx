@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Icone from './Icones.jsx'
-import NomeHero from './NomeHero.jsx'
 import EditorCodigo from './editor/EditorCodigo.jsx'
 
 // Primeira frase do resumo (o texto completo fica em "Sobre mim")
@@ -10,6 +9,8 @@ function primeiraFrase(texto) {
 }
 
 export default function Hero({ perfil }) {
+  const [primeiroNome, ...sobrenomes] = perfil.nome.split(' ')
+
   return (
     <section id="inicio" className="hero hero--com-cracha" aria-labelledby="hero-titulo">
       {/* Fundo: grade de pontos + editor de código digitando sozinho */}
@@ -31,8 +32,8 @@ export default function Hero({ perfil }) {
       </div>
 
       <h1 id="hero-titulo" className="hero__nome">
-        <span className="sr-only">{perfil.nome}</span>
-        <NomeHero />
+        <span className="hero__primeiro-nome">{primeiroNome}</span>{' '}
+        <span className="hero__sobrenome">{sobrenomes.join(' ')}</span>
       </h1>
 
       <p className="hero__cargo">

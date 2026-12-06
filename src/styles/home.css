@@ -108,53 +108,30 @@
   font-weight: 600;
 }
 
+/* Nome em duas linhas: o primeiro cheio, o sobrenome só no contorno */
 .hero__nome {
-  width: min(100%, 600px);
-  margin: 1.6rem 0 1.6rem;
-  line-height: 0;
+  margin: 1.1rem 0 1.4rem -0.05em;
+  font-family: 'Archivo Variable', var(--fonte);
+  font-size: clamp(3.2rem, 10vw, 6rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
   color: var(--texto);
 }
 
-/* Nome desenhado com as formas da logo TAVS (NomeHero.jsx) */
-.nome-hero {
+.hero__primeiro-nome,
+.hero__sobrenome {
   display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }
 
-.nome-hero__primeiro {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 20;
-}
-
-.nome-hero__cor-1 {
-  stop-color: var(--primaria);
-}
-
-.nome-hero__cor-2 {
-  stop-color: color-mix(in srgb, var(--primaria) 55%, var(--texto));
-}
-
-/* Entrada: a barra do T corre por cima das letras */
-.nome-hero__barra {
-  animation: nome-barra 1.1s var(--ease) 0.15s backwards;
-}
-
-@keyframes nome-barra {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nome-hero__barra {
-    animation: none;
-  }
+/* O preenchimento (cor do fundo) cobre a metade interna do traço e as emendas da fonte */
+.hero__sobrenome {
+  color: var(--fundo);
+  -webkit-text-stroke: max(3px, 0.045em) var(--primaria);
+  paint-order: stroke fill;
+  text-indent: 0.03em;
 }
 
 .hero__cargo {
@@ -325,8 +302,10 @@
   }
 
   .hero.hero--com-cracha .hero__nome {
-    margin-block: 0.75rem 1.4rem;
+    margin-block: 0.75rem 1.2rem;
     padding-right: 0;
+    /* "TAVARES" mede cerca de 5,7em: ocupa a largura da tela sem passar da borda */
+    font-size: calc((100vw - 2.5rem) / 5.85);
   }
 }
 
