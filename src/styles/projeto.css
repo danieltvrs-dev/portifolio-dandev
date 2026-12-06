@@ -180,14 +180,99 @@
 }
 
 /* Vídeo em destaque */
+/* Seção centralizada; player e aviso num tamanho confortável */
 .projeto__video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-block: 2.5rem;
+  text-align: center;
 }
 
-/* Player e aviso num tamanho confortável, sem ocupar a tela toda */
-.projeto__player,
-.projeto__sem-video {
+.projeto__video > .projeto__player,
+.projeto__video > .projeto__sem-video {
+  width: 100%;
   max-width: 720px;
+}
+
+.projeto__ampliar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Pop-up do vídeo (dialog nativo) */
+.sem-rolagem {
+  overflow: hidden;
+}
+
+.video-popup {
+  /* Cabe na largura e na altura da tela (16:9 + barra do título) */
+  width: min(1100px, 100% - 2rem, (100dvh - 7rem) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  overflow: visible;
+}
+
+.video-popup[open] {
+  animation: video-popup-entrar 0.3s var(--ease);
+}
+
+.video-popup::backdrop {
+  background: rgb(4 10 8 / 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.video-popup__conteudo {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.video-popup__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.video-popup__titulo {
+  margin: 0;
+  color: #e3ece8;
+  font-weight: 600;
+}
+
+.video-popup__fechar {
+  flex: none;
+}
+
+.video-popup__player,
+.video-popup .projeto__sem-video {
+  overflow: hidden;
+  border-radius: var(--raio);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+}
+
+.video-popup .projeto__sem-video {
+  border-style: solid;
+}
+
+@keyframes video-popup-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-popup[open] {
+    animation: none;
+  }
 }
 
 .projeto__player {

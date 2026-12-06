@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { projetos } from '../data/projetos.js'
 import { useTitulo } from '../hooks/useTitulo.js'
-import VideoYoutube from '../components/VideoYoutube.jsx'
+import VideoProjeto from '../components/projetos/VideoProjeto.jsx'
 import GaleriaProjeto from '../components/GaleriaProjeto.jsx'
 import TecnologiaTag from '../components/TecnologiaTag.jsx'
 import LinkExterno from '../components/LinkExterno.jsx'
@@ -73,24 +73,7 @@ export default function ProjetoDetalhe() {
       <GaleriaProjeto fotos={projeto.galeria} titulo={projeto.titulo} />
 
       {/* Seção de vídeo em todo projeto; sem vídeo cadastrado, mostra o aviso "em breve" */}
-      <section className="projeto__video" aria-labelledby="projeto-video-titulo">
-        <h2 id="projeto-video-titulo" className="projeto__subtitulo">
-          Vídeo de demonstração
-        </h2>
-        {projeto.video ? (
-          <VideoYoutube youtubeId={projeto.video} titulo={projeto.titulo} className="projeto__player" />
-        ) : (
-          <div className="projeto__sem-video">
-            <span className="projeto__sem-video-icone" aria-hidden="true">
-              ▶
-            </span>
-            <p>
-              <strong>Vídeo em breve</strong>
-            </p>
-            <p>A demonstração em vídeo de {projeto.titulo} está sendo preparada.</p>
-          </div>
-        )}
-      </section>
+      <VideoProjeto youtubeId={projeto.video} titulo={projeto.titulo} />
 
       {(projeto.objetivo || projeto.funcionalidades?.length > 0) && (
         <div className="projeto__blocos">
