@@ -7,15 +7,21 @@
     <!-- O site tem os dois temas: evita que o navegador escureça as cores por conta própria -->
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <!-- Aplica o tema salvo antes da primeira pintura, para a página não piscar em outra cor -->
+    <!-- Define o tema antes da primeira pintura, para a página não piscar em outra cor.
+         Vale a escolha feita no botão; sem escolha, segue o sistema. O Samsung Internet pode
+         escurecer à força o tema claro, então nele o padrão é o tema escuro do próprio site. -->
     <script>
+      var samsung = /SamsungBrowser/i.test(navigator.userAgent)
+      var tema = null
       try {
-        var tema = localStorage.getItem('tema')
+        tema = localStorage.getItem('tema-escolhido')
       } catch (e) {}
       if (tema !== 'claro' && tema !== 'escuro') {
-        tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
+        var preferEscuro = matchMedia('(prefers-color-scheme: dark)').matches
+        tema = preferEscuro || samsung ? 'escuro' : 'claro'
       }
       document.documentElement.dataset.tema = tema
+      if (samsung) document.documentElement.dataset.navegador = 'samsung'
     </script>
     <title>TAVS | Portfólio</title>
   </head>

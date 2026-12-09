@@ -126,11 +126,10 @@
   display: block;
 }
 
-/* O preenchimento (cor do fundo) cobre a metade interna do traço e as emendas da fonte */
+/* Sem preenchimento: só o traço, que nenhum modo escuro forçado consegue pintar por dentro */
 .hero__sobrenome {
-  color: var(--fundo);
-  -webkit-text-stroke: max(3px, 0.045em) var(--primaria);
-  paint-order: stroke fill;
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.0225em) var(--primaria);
   text-indent: 0.03em;
 }
 

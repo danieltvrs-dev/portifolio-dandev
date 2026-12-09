@@ -1,27 +1,23 @@
 import { useEffect, useState } from 'react'
 
-function temaInicial() {
-  try {
-    const salvo = localStorage.getItem('tema')
-    if (salvo === 'claro' || salvo === 'escuro') return salvo
-  } catch {
-    /* localStorage indisponível */
-  }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
-}
-
+// O tema inicial é definido pelo script do index.html, antes da primeira pintura.
 export function useTema() {
-  const [tema, setTema] = useState(temaInicial)
+  const [tema, setTema] = useState(() => document.documentElement.dataset.tema)
 
   useEffect(() => {
     document.documentElement.dataset.tema = tema
-    try {
-      localStorage.setItem('tema', tema)
-    } catch {
-      /* ignora */
-    }
   }, [tema])
 
-  const alternar = () => setTema((t) => (t === 'escuro' ? 'claro' : 'escuro'))
+  // Só a escolha feita no botão é salva
+  function alternar() {
+    const novo = tema === 'escuro' ? 'claro' : 'escuro'
+    setTema(novo)
+    try {
+      localStorage.setItem('tema-escolhido', novo)
+    } catch {
+      /* localStorage indisponível: a escolha vale só nesta visita */
+    }
+  }
+
   return { tema, alternar }
 }
