@@ -28,7 +28,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Altura da Hero; o cordão do crachá usa para centralizar o cartão no texto */
   --hero-altura: clamp(500px, calc(100svh - 164px), 700px);
-  color-scheme: light;
+  /* "only" pede ao navegador para não forçar o modo escuro (ex.: Samsung Internet) */
+  color-scheme: only light;
 }
 
 :root[data-tema='escuro'] {
